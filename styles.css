@@ -242,6 +242,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .cta-text h2 { font-size: 40px; font-weight: 800; }
 .cta-text p { font-size: 18px; color: #EDE9FE; }
 .contact-list { list-style: none; padding: 0; margin: 8px 0 0; line-height: 2; }
+.cta-text .btn { align-self: flex-start; }
 .demo-form {
   flex: 1 1 380px; min-width: 0; background: var(--white); color: var(--ink); border-radius: 20px;
   padding: 32px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px rgba(15, 11, 46, 0.35);
