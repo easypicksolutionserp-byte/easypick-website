@@ -1,0 +1,190 @@
+// =========================================================
+// EasyPick website script
+// 1. Header shadow on scroll    2. Phone menu
+// 3. Fade-in on scroll          4. Counting numbers
+// 5. Sales flow animation       6. Screen tabs
+// 7. Demo request form
+// =========================================================
+
+// True when the visitor asked their device for less motion.
+const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- 1. Header shadow on scroll ----------
+function setupHeaderShadow() {
+  const header = document.getElementById('site-header');
+  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 10);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+// ---------- 2. Phone menu (hamburger button) ----------
+function setupPhoneMenu() {
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Close the menu after a link is chosen
+  links.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+// ---------- 3. Fade-in on scroll ----------
+// Calls onSeen(element) once, the first time each element scrolls into view.
+function whenSeen(elements, onSeen) {
+  if (!('IntersectionObserver' in window)) {
+    elements.forEach(onSeen);
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        onSeen(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  elements.forEach((element) => observer.observe(element));
+}
+
+function setupReveal() {
+  const items = document.querySelectorAll('.reveal');
+  // Cards in the same row appear one after another (small delay each)
+  items.forEach((item) => {
+    const siblings = Array.from(item.parentElement.children).filter((el) => el.classList.contains('reveal'));
+    const position = siblings.indexOf(item);
+    item.style.transitionDelay = Math.min(position, 5) * 80 + 'ms';
+  });
+  whenSeen(items, (item) => item.classList.add('is-visible'));
+}
+
+// ---------- 4. Counting numbers ----------
+// Counts an element's number from 0 to data-count in about 1.2 seconds.
+function countUp(element) {
+  const target = Number(element.dataset.count);
+  const suffix = element.dataset.suffix || '';
+  if (REDUCE_MOTION) {
+    element.textContent = target + suffix;
+    return;
+  }
+  const durationMs = 1200;
+  const start = performance.now();
+
+  function step(now) {
+    const progress = Math.min((now - start) / durationMs, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // fast start, slow end
+    element.textContent = Math.round(target * eased) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function setupCounters() {
+  whenSeen(document.querySelectorAll('[data-count]'), countUp);
+}
+
+// ---------- 5. Sales flow: steps light up one by one ----------
+function setupSalesFlow() {
+  const flow = document.getElementById('sales-flow');
+  const steps = flow.querySelectorAll('.flow-step');
+
+  whenSeen([flow], () => {
+    steps.forEach((step, index) => {
+      const delayMs = REDUCE_MOTION ? 0 : index * 350;
+      setTimeout(() => step.classList.add('is-lit'), delayMs);
+    });
+  });
+}
+
+// ---------- 6. Screen tabs ----------
+function showScreen(tab, tabs) {
+  const image = document.getElementById('screen-image');
+  const caption = document.getElementById('screen-caption');
+
+  tabs.forEach((t) => {
+    t.classList.toggle('is-active', t === tab);
+    t.setAttribute('aria-selected', String(t === tab));
+  });
+
+  // Fade out, swap the picture, fade back in
+  image.classList.add('is-changing');
+  setTimeout(() => {
+    image.src = tab.dataset.screen;
+    image.alt = tab.textContent + ' screen';
+    caption.textContent = tab.dataset.caption;
+    image.classList.remove('is-changing');
+  }, REDUCE_MOTION ? 0 : 200);
+}
+
+function setupScreenTabs() {
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach((tab) => tab.addEventListener('click', () => showScreen(tab, tabs)));
+}
+
+// ---------- 7. Demo request form ----------
+// TODO: when the real contact details are ready, send the request
+// by e-mail or WhatsApp in sendDemoRequest().
+
+// Returns the label text of every empty required field.
+function findMissingFields(form) {
+  const missing = [];
+  form.querySelectorAll('input[required]').forEach((input) => {
+    if (input.value.trim() === '') {
+      missing.push(input.parentElement.firstChild.textContent.trim());
+    }
+  });
+  return missing;
+}
+
+// A phone number needs at least 7 digits (spaces, + and - are allowed).
+function isValidPhone(value) {
+  return value.replace(/[^0-9]/g, '').length >= 7;
+}
+
+function showFormMessage(text, isError) {
+  const message = document.getElementById('demo-form-message');
+  message.textContent = text;
+  message.style.color = isError ? '#B91C1C' : '#6D28D9';
+}
+
+// Placeholder: the contact details are still "demo".
+function sendDemoRequest(form) {
+  form.reset();
+  showFormMessage('Thank you. We will contact you soon.', false);
+}
+
+function handleDemoSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+
+  const missing = findMissingFields(form);
+  if (missing.length > 0) {
+    showFormMessage('Please fill in: ' + missing.join(', '), true);
+    return;
+  }
+  if (!isValidPhone(form.elements.phone.value)) {
+    showFormMessage('Please enter a valid phone or WhatsApp number.', true);
+    return;
+  }
+  sendDemoRequest(form);
+}
+
+function setupDemoForm() {
+  document.getElementById('demo-form').addEventListener('submit', handleDemoSubmit);
+}
+
+// ---------- Start everything ----------
+setupHeaderShadow();
+setupPhoneMenu();
+setupReveal();
+setupCounters();
+setupSalesFlow();
+setupScreenTabs();
+setupDemoForm();
