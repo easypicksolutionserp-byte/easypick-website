@@ -13,6 +13,10 @@
 // ---------------------------------------------------------
 const CONTACT_EMAIL = 'info@easypicksolutions.com';
 
+// Web3Forms public access key: demo requests are delivered to CONTACT_EMAIL.
+const WEB3FORMS_KEY = 'f69635a8-66d5-4e28-9a36-52b3855804a5';
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+
 const CONTACTS = [
   { country: 'KSA',   phone: '', whatsapp: '' },
   { country: 'Qatar', phone: '', whatsapp: '' },
@@ -143,8 +147,7 @@ function setupScreenTabs() {
 }
 
 // ---------- 7. Demo request form ----------
-// TODO: when the real contact details are ready, send the request
-// by e-mail or WhatsApp in sendDemoRequest().
+// Checks the fields, then sends the request through Web3Forms.
 
 // Returns the label text of every empty required field.
 function findMissingFields(form) {
@@ -168,22 +171,59 @@ function showFormMessage(text, isError) {
   message.style.color = isError ? '#B91C1C' : '#6D28D9';
 }
 
-// Opens the visitor's e-mail app with the request already written,
-// addressed to CONTACT_EMAIL. (A static site cannot send mail by itself.)
-function sendDemoRequest(form) {
+// Collects the form values that go into the e-mail.
+function readDemoFields(form) {
   const fields = form.elements;
-  const body =
-    'Name: ' + fields.name.value.trim() + '\n' +
-    'Company: ' + fields.company.value.trim() + '\n' +
-    'Phone / WhatsApp: ' + fields.phone.value.trim() + '\n' +
-    'Country: ' + fields.country.value.trim();
+  return {
+    name: fields.name.value.trim(),
+    company: fields.company.value.trim(),
+    phone: fields.phone.value.trim(),
+    country: fields.country.value.trim(),
+  };
+}
 
+// Backup: opens the visitor's e-mail app if the online send fails.
+function openMailApp(details) {
+  const body =
+    'Name: ' + details.name + '\n' +
+    'Company: ' + details.company + '\n' +
+    'Phone / WhatsApp: ' + details.phone + '\n' +
+    'Country: ' + details.country;
   window.location.href =
     'mailto:' + CONTACT_EMAIL +
     '?subject=' + encodeURIComponent('EasyPick demo request') +
     '&body=' + encodeURIComponent(body);
+}
 
-  showFormMessage('Your e-mail app is opening. Press Send to finish.', false);
+// Sends the request to Web3Forms, which e-mails it to CONTACT_EMAIL.
+async function sendDemoRequest(form) {
+  const details = readDemoFields(form);
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  showFormMessage('Sending...', false);
+
+  try {
+    const response = await fetch(WEB3FORMS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: 'EasyPick demo request - ' + details.company,
+        from_name: 'EasyPick website',
+        ...details,
+      }),
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message);
+
+    form.reset();
+    showFormMessage('Thank you! We will contact you soon.', false);
+  } catch (error) {
+    showFormMessage('Could not send online. Your e-mail app is opening instead.', true);
+    openMailApp(details);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 // ---------- 8. Country contacts ----------
