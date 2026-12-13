@@ -45,7 +45,7 @@
       <p class="hero-lead reveal">From purchase order to sales bill, POS counter to VAT return. EasyPick runs your shop, warehouse and books on PC, tablet and phone.</p>
       <div class="hero-buttons reveal">
         <a href="#demo" class="btn btn-primary btn-large">Request a free demo</a>
-        <a href="#demo" class="btn btn-ghost btn-large">WhatsApp us</a>
+        <a href="#demo" class="btn btn-ghost btn-large" id="hero-whatsapp">Contact us</a>
         <a href="https://demo.easypicksolutions.com/" class="btn btn-ghost btn-large" target="_blank" rel="noopener">Try live demo ↗</a>
       </div>
       <p class="hero-note reveal">VAT ready · ZATCA e-invoicing · Works on your own server</p>
@@ -259,10 +259,9 @@
     <div class="cta-text reveal">
       <h2>See EasyPick with your own data</h2>
       <p>Book a free demo. We show the flow for your business.</p>
-      <ul class="contact-list">
-        <li>Phone: demo</li>
-        <li>WhatsApp: demo</li>
-        <li>E-mail: demo</li>
+      <ul class="contact-list" id="contact-list">
+        <!-- Filled by script.js from the CONTACTS list -->
+        <li>E-mail: <a href="mailto:info@easypicksolutions.com">info@easypicksolutions.com</a></li>
       </ul>
       <a href="https://demo.easypicksolutions.com/" class="btn btn-ghost" target="_blank" rel="noopener">Try the live demo now ↗</a>
     </div>
@@ -284,7 +283,7 @@
   <div class="container footer-grid">
     <div><p class="footer-title">EasyPick</p><p>Inventory &amp; Accounts</p></div>
     <div><p class="footer-title">Support</p><a href="#support">FAQ</a><a href="#support">User manual</a><a href="#support">Release notes</a></div>
-    <div><p class="footer-title">Contact</p><p>Phone: demo</p><p>E-mail: demo</p></div>
+    <div id="footer-contact"><p class="footer-title">Contact</p><a href="mailto:info@easypicksolutions.com">info@easypicksolutions.com</a></div>
   </div>
   <p class="footer-copy">© 2026 EasyPick. All rights reserved.</p>
 </footer>

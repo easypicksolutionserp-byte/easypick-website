@@ -3,8 +3,22 @@
 // 1. Header shadow on scroll    2. Phone menu
 // 3. Fade-in on scroll          4. Counting numbers
 // 5. Sales flow animation       6. Screen tabs
-// 7. Demo request form
+// 7. Demo request form       8. Country contacts
 // =========================================================
+
+// ---------------------------------------------------------
+// CONTACT DETAILS - edit only this part.
+// Type each number with the country code, e.g. '+971 50 123 4567'.
+// Leave a number empty ('') and that line is not shown.
+// ---------------------------------------------------------
+const CONTACT_EMAIL = 'info@easypicksolutions.com';
+
+const CONTACTS = [
+  { country: 'KSA',   phone: '', whatsapp: '' },
+  { country: 'Qatar', phone: '', whatsapp: '' },
+  { country: 'UAE',   phone: '', whatsapp: '' },
+  { country: 'India', phone: '', whatsapp: '' },
+];
 
 // True when the visitor asked their device for less motion.
 const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,10 +168,84 @@ function showFormMessage(text, isError) {
   message.style.color = isError ? '#B91C1C' : '#6D28D9';
 }
 
-// Placeholder: the contact details are still "demo".
+// Opens the visitor's e-mail app with the request already written,
+// addressed to CONTACT_EMAIL. (A static site cannot send mail by itself.)
 function sendDemoRequest(form) {
-  form.reset();
-  showFormMessage('Thank you. We will contact you soon.', false);
+  const fields = form.elements;
+  const body =
+    'Name: ' + fields.name.value.trim() + '\n' +
+    'Company: ' + fields.company.value.trim() + '\n' +
+    'Phone / WhatsApp: ' + fields.phone.value.trim() + '\n' +
+    'Country: ' + fields.country.value.trim();
+
+  window.location.href =
+    'mailto:' + CONTACT_EMAIL +
+    '?subject=' + encodeURIComponent('EasyPick demo request') +
+    '&body=' + encodeURIComponent(body);
+
+  showFormMessage('Your e-mail app is opening. Press Send to finish.', false);
+}
+
+// ---------- 8. Country contacts ----------
+// Turns '+971 50 123 4567' into '971501234567' for WhatsApp links.
+function digitsOnly(number) {
+  return number.replace(/[^0-9]/g, '');
+}
+
+// Builds one line: "UAE  +971 ...  WhatsApp"
+function buildContactLine(contact) {
+  const item = document.createElement('li');
+
+  const name = document.createElement('span');
+  name.className = 'contact-country';
+  name.textContent = contact.country;
+  item.appendChild(name);
+
+  if (contact.phone) {
+    const call = document.createElement('a');
+    call.href = 'tel:' + contact.phone.replace(/\s/g, '');
+    call.textContent = contact.phone;
+    item.appendChild(call);
+  }
+
+  if (contact.whatsapp) {
+    const chat = document.createElement('a');
+    chat.href = 'https://wa.me/' + digitsOnly(contact.whatsapp);
+    chat.target = '_blank';
+    chat.rel = 'noopener';
+    chat.className = 'contact-wa';
+    chat.textContent = 'WhatsApp';
+    item.appendChild(chat);
+  }
+  return item;
+}
+
+// Only countries with a phone or WhatsApp number are shown.
+function filledContacts() {
+  return CONTACTS.filter((c) => c.phone || c.whatsapp);
+}
+
+function setupContacts() {
+  const list = document.getElementById('contact-list');
+  filledContacts().forEach((contact) => list.appendChild(buildContactLine(contact)));
+
+  // Footer: one short line per country with a phone number
+  const footer = document.getElementById('footer-contact');
+  filledContacts().forEach((contact) => {
+    const line = document.createElement('p');
+    line.textContent = contact.country + ': ' + (contact.phone || contact.whatsapp);
+    footer.appendChild(line);
+  });
+
+  // Hero button: opens WhatsApp when at least one number exists
+  const firstChat = CONTACTS.find((c) => c.whatsapp);
+  if (firstChat) {
+    const button = document.getElementById('hero-whatsapp');
+    button.href = 'https://wa.me/' + digitsOnly(firstChat.whatsapp);
+    button.target = '_blank';
+    button.rel = 'noopener';
+    button.textContent = 'WhatsApp us';
+  }
 }
 
 function handleDemoSubmit(event) {
@@ -188,3 +276,4 @@ setupCounters();
 setupSalesFlow();
 setupScreenTabs();
 setupDemoForm();
+setupContacts();
