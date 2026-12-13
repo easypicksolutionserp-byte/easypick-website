@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyPick User Manual - step-by-step help</title>
+<meta name="description" content="EasyPick user manual: sign-in, setup, purchase, sales bill, POS, van sales, accounts, PDC, bank reconciliation, monthly closing, ZATCA and payroll, step by step.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body id="top">
+<!-- This page is made by tools/build_manual.py. Edit tools/manual_template.html, not this file. -->
+
+<!-- ===== Header (same menu as the home page) ===== -->
+<header class="site-header" id="site-header">
+  <nav class="container nav">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" alt="EasyPick home"></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#packages">Packages</a>
+      <a href="user-manual.html" aria-current="page">User manual</a>
+      <a href="index.html#demo" class="btn btn-primary btn-small">Request Demo</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ===== Banner with search ===== -->
+<section class="manual-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Help centre</p>
+    <h1>EasyPick User Manual</h1>
+    <p class="manual-hero-text">Clear, step-by-step help for owners, managers and staff. Find your job below, or search for any word.</p>
+    <div class="manual-search">
+      <label for="manual-search" class="visually-hidden">Search the manual</label>
+      <input type="search" id="manual-search" placeholder="Search: sales bill, PDC, password, VAT..." autocomplete="off">
+      <p id="search-result" class="search-result" role="status"></p>
+    </div>
+    <p class="manual-version">Program version 1.1-A.137 · Updated 12 December 2026</p>
+  </div>
+</section>
+
+<!-- ===== Start here: pick your job ===== -->
+<section class="container start-here" id="start-here">
+  <h2>Start here: what is your job?</h2>
+  <div class="role-grid">
+    <a class="role-card" href="#s2-1"><span class="role-tag">New company</span><strong>Owner / Administrator</strong><span>Setup order, company, users, roles and licence</span></a>
+    <a class="role-card" href="#ch4"><span class="role-tag">Sales</span><strong>Sales staff</strong><span>Quotation, sales order, delivery and sales bill</span></a>
+    <a class="role-card" href="#ch5"><span class="role-tag">POS</span><strong>Cashier</strong><span>Open a shift, sell, take payment, close the shift</span></a>
+    <a class="role-card" href="#ch3"><span class="role-tag">Purchase</span><strong>Purchase and store</strong><span>Order, receive goods, supplier bills and payments</span></a>
+    <a class="role-card" href="#ch9"><span class="role-tag">Accounts</span><strong>Accountant</strong><span>Vouchers, bank reconciliation, PDC, month-end</span></a>
+    <a class="role-card" href="#ch6"><span class="role-tag">Warehouse</span><strong>Handheld user</strong><span>Price check, stock count, receiving, picking</span></a>
+    <a class="role-card" href="#ch7"><span class="role-tag">Van</span><strong>Van salesman</strong><span>Load the van, the day's sales, settlement</span></a>
+    <a class="role-card" href="#ch11"><span class="role-tag">HR</span><strong>HR and payroll</strong><span>Employees, leave, payroll and final settlement</span></a>
+  </div>
+
+  <!-- How to read the steps -->
+  <div class="read-guide">
+    <div><span class="key-sample">Sales &gt; Sales orders</span><p>A menu path: click <b>Sales</b> on the left, then <b>Sales orders</b>.</p></div>
+    <div><span class="key-sample"><b>Post bill</b></span><p>A button name, written exactly as on the screen.</p></div>
+    <div><span class="note-sample note-tip">Tip</span><p>A quicker or safer way to do the work.</p></div>
+    <div><span class="note-sample note-warning">Warning</span><p>Cannot be undone easily, or changes your books.</p></div>
+    <div><span class="note-sample note-entry">Accounting entry</span><p>What EasyPick writes in the books for you (Dr / Cr).</p></div>
+  </div>
+  <p class="read-hint">Can't see a menu? It is not in your licence, it is switched off, or your role does not allow it. See <a href="#s1-4">1.4 Licence</a> and <a href="#s1-5">1.5 Roles</a>.</p>
+</section>
+
+<!-- ===== Contents + chapters ===== -->
+<div class="container manual-layout">
+  <aside class="manual-toc" id="manual-toc" aria-label="Contents">
+    <div class="toc-head">
+      <p class="toc-title">Contents</p>
+      <button class="toc-close" id="toc-close" aria-label="Close contents">×</button>
+    </div>
+    <nav id="toc-links">
+<details class="toc-chapter" data-chapter="ch1"><summary><span class="toc-num">1</span>Getting Started, Sign-in and Security</summary><ul><li><a href="#s1-1">1.1 What you need</a></li><li><a href="#s1-2">1.2 Sign in and sign out</a></li><li><a href="#s1-3">1.3 Passwords</a></li><li><a href="#s1-4">1.4 Licence and packages</a></li><li><a href="#s1-5">1.5 Roles and rights</a></li><li><a href="#s1-6">1.6 Users</a></li><li><a href="#s1-7">1.7 Support access</a></li><li><a href="#s1-8">1.8 Audit records</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch2"><summary><span class="toc-num">2</span>Company, Branch and Master Data</summary><ul><li><a href="#s2-1">2.1 Setup order for a new company</a></li><li><a href="#s2-2">2.2 Company and branches</a></li><li><a href="#s2-3">2.3 VAT rates and fiscal year</a></li><li><a href="#s2-4">2.4 Chart of accounts</a></li><li><a href="#s2-5">2.5 Warehouses</a></li><li><a href="#s2-6">2.6 Units</a></li><li><a href="#s2-7">2.7 Items</a></li><li><a href="#s2-8">2.8 Weighing-scale items</a></li><li><a href="#s2-9">2.9 Customers and suppliers</a></li><li><a href="#s2-10">2.10 Opening stock</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch3"><summary><span class="toc-num">3</span>Purchasing and Payables</summary><ul><li><a href="#s3-1">3.1 The flow</a></li><li><a href="#s3-2">3.2 Purchase order</a></li><li><a href="#s3-3">3.3 Goods receipt</a></li><li><a href="#s3-4">3.4 Purchase invoice</a></li><li><a href="#s3-5">3.5 Purchase return</a></li><li><a href="#s3-6">3.6 Supplier payments</a></li><li><a href="#s3-7">3.7 Supplier refunds</a></li><li><a href="#s3-8">3.8 What you owe</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch4"><summary><span class="toc-num">4</span>Sales, Free Goods, Promotions and Loyalty</summary><ul><li><a href="#s4-1">4.1 The flow</a></li><li><a href="#s4-2">4.2 Quotation</a></li><li><a href="#s4-3">4.3 Sales order</a></li><li><a href="#s4-4">4.4 Pick list</a></li><li><a href="#s4-5">4.5 Delivery note</a></li><li><a href="#s4-6">4.6 Sales bill</a></li><li><a href="#s4-7">4.7 Free of charge (FOC) goods</a></li><li><a href="#s4-8">4.8 Debit note and credit note</a></li><li><a href="#s4-9">4.9 Receipts, refunds and advances</a></li><li><a href="#s4-10">4.10 Promotions</a></li><li><a href="#s4-11">4.11 Loyalty</a></li><li><a href="#s4-12">4.12 Discount limits</a></li><li><a href="#s4-13">4.13 What customers owe</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch5"><summary><span class="toc-num">5</span>POS Counter and Day-End</summary><ul><li><a href="#s5-1">5.1 Set up the counter (once)</a></li><li><a href="#s5-2">5.2 Open a shift</a></li><li><a href="#s5-3">5.3 Make a sale</a></li><li><a href="#s5-4">5.4 Payment</a></li><li><a href="#s5-5">5.5 Hold, discount, customer</a></li><li><a href="#s5-6">5.6 Supervisor approval</a></li><li><a href="#s5-7">5.7 Returns and exchange</a></li><li><a href="#s5-8">5.8 Customer display</a></li><li><a href="#s5-9">5.9 Close the shift</a></li><li><a href="#s5-10">5.10 Day-end closing</a></li><li><a href="#s5-11">5.11 Keyboard keys at the counter</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch6"><summary><span class="toc-num">6</span>Handheld (PDT)</summary><ul><li><a href="#s6-1">6.1 What a handheld needs</a></li><li><a href="#s6-2">6.2 First sign-in and registration</a></li><li><a href="#s6-3">6.3 Price and stock check</a></li><li><a href="#s6-4">6.4 Stock count</a></li><li><a href="#s6-5">6.5 Receiving</a></li><li><a href="#s6-6">6.6 Picking</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch7"><summary><span class="toc-num">7</span>Van Sales</summary><ul><li><a href="#s7-1">7.1 Set up</a></li><li><a href="#s7-2">7.2 Load the van</a></li><li><a href="#s7-3">7.3 The salesman&#x27;s day (My van)</a></li><li><a href="#s7-4">7.4 Expenses and settlement</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch8"><summary><span class="toc-num">8</span>Projects, Job Cards and CRM</summary><ul><li><a href="#s8-1">8.1 Projects</a></li><li><a href="#s8-2">8.2 Job cards (repairs)</a></li><li><a href="#s8-3">8.3 Warranty and service claims</a></li><li><a href="#s8-4">8.4 CRM</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch9"><summary><span class="toc-num">9</span>Accounting, Banking, Cheques and Period Closing</summary><ul><li><a href="#s9-1">9.1 Vouchers</a></li><li><a href="#s9-2">9.2 Restricted ledgers</a></li><li><a href="#s9-3">9.3 Bank statements and reconciliation</a></li><li><a href="#s9-4">9.4 Post-dated cheques (PDC)</a></li><li><a href="#s9-5">9.5 Month-end, VAT and year-end</a></li><li><a href="#s9-6">9.6 Financial reports</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch10"><summary><span class="toc-num">10</span>ZATCA E-invoicing (Saudi Arabia)</summary><ul><li><a href="#s10-1">10.1 Before you start</a></li><li><a href="#s10-2">10.2 Connect (onboarding)</a></li><li><a href="#s10-3">10.3 What is sent</a></li><li><a href="#s10-4">10.4 Daily follow-up</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch11"><summary><span class="toc-num">11</span>HR and Payroll (GCC)</summary><ul><li><a href="#s11-1">11.1 Set up</a></li><li><a href="#s11-2">11.2 Employees and documents</a></li><li><a href="#s11-3">11.3 Attendance and leave</a></li><li><a href="#s11-4">11.4 Loans, fines and assets</a></li><li><a href="#s11-5">11.5 Monthly payroll</a></li><li><a href="#s11-6">11.6 Salary file for the bank</a></li><li><a href="#s11-7">11.7 Gratuity and final settlement</a></li><li><a href="#s11-8">11.8 Employee self-service</a></li></ul></details>
+    </nav>
+  </aside>
+
+  <div class="manual-content" id="manual-content">
+    <p class="no-results" id="no-results" hidden>Nothing found. Try another word, for example "cheque" instead of "PDC".</p>
+<section class="chapter" id="ch1">
+<p class="chapter-label">Chapter 1</p><h2>Getting Started, Sign-in and Security</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> everyone (1.1 to 1.3); the Administrator (1.4 to 1.8).
+<strong>Licence module:</strong> Core (in every package).
+<strong>Rights needed:</strong> Users, Roles, Role rights and Support access screens are for the Administrator.</p></div>
+<article class="topic" id="s1-1"><h3><span class="topic-num">1.1</span>What you need</h3><p><strong>The computer that runs EasyPick (server):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Windows 10 or 11, 64-bit, with an administrator account for installation</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>SQL Server Express 2019 or 2022</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>.NET 9 Runtime and ASP.NET Core 9 Runtime (x64)</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>At least 3 GB free</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every other device</strong> (computer, tablet or phone) needs only a modern browser (Edge or Chrome) on the same network. Nothing is installed on it.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-2"><h3><span class="topic-num">1.2</span>Sign in and sign out</h3><ol>
+<li>Open the EasyPick address given by your installer (for example <code>https://localhost:8443/</code> on the server itself).</li>
+<li>Type your <strong>Username</strong> and <strong>Password</strong>.</li>
+<li>Click <strong>Sign in</strong>.</li>
+<li>To leave, use <strong>Sign out</strong>. At a POS counter use <strong>Lock</strong> if you step away for a moment.</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> after 5 wrong attempts the sign-in is stopped for a few minutes. The screen says "Too many failed attempts." Wait, then try again.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-3"><h3><span class="topic-num">1.3</span>Passwords</h3><p>A password must have <strong>at least 10 characters</strong>.</p>
+<p><strong>Change your own password</strong></p>
+<ol>
+<li>Open <strong>Change password</strong>.</li>
+<li>Fill <strong>Current password</strong>, <strong>New password</strong> and <strong>Repeat the new password</strong>.</li>
+<li>Click <strong>Change password</strong>.</li>
+</ol>
+<p><strong>If you forgot your password:</strong> there is no "forgot password" link. Ask your Administrator:</p>
+<ol>
+<li><strong>Settings &gt; Users</strong>, then <strong>Edit</strong> on your name.</li>
+<li>Under <strong>Change password</strong>, fill <strong>New password</strong> and <strong>Confirm password</strong>.</li>
+<li>Click <strong>Save user</strong>.</li>
+</ol>
+<blockquote class="note note-tip"><p><strong>Tip:</strong> after an Administrator sets a password for you, change it yourself so that only you know it.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-4"><h3><span class="topic-num">1.4</span>Licence and packages</h3><p>What you can use depends on three things, in this order:</p>
+<ol>
+<li><strong>Licence</strong> from the vendor: which modules you bought, and how many users, branches, companies and counters.</li>
+<li><strong>Optional features</strong>: a module of your package can be switched on or off (<strong>Settings &gt; Optional features</strong>).</li>
+<li><strong>Role rights</strong>: which screens each person may open and what they may do there.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>BASIC</th>
+<th>PRO</th>
+<th>ENTERPRISE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users</td>
+<td>5</td>
+<td>15</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td>1</td>
+<td>3</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Companies</td>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>POS counters</td>
+<td>none</td>
+<td>3</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Handhelds (PDT)</td>
+<td>none</td>
+<td>3</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Accounting, reports, inventory, sales, purchase, day-end</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Bank reconciliation, Promotions, Loyalty, PDC, Projects, POS, CRM, PDT</td>
+<td>Add-on</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>HR and Payroll, Multi-company, Job cards, Claims, Picking, Sales executive, Serial and warranty</td>
+<td>Add-on</td>
+<td>Add-on</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Van Sales, ZATCA</td>
+<td>Add-on</td>
+<td>Add-on</td>
+<td>Add-on</td>
+</tr>
+</tbody>
+</table></div>
+<p>These numbers are the standard presets. Your own licence can be different; the <strong>Licence</strong> screen shows yours.</p>
+<p><strong>Install or renew a licence</strong></p>
+<ol>
+<li>Open <strong>Settings &gt; Licence</strong>.</li>
+<li>Under <strong>1. Ask for a licence</strong>, click <strong>Copy request</strong> and send the text to your vendor.</li>
+<li>When you receive the licence file, under <strong>2. Install the licence file</strong> choose the file and click <strong>Install licence file</strong>.</li>
+</ol>
+<p><strong>When a licence ends</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30, 14, 7 and 1 day before</td>
+<td>The Administrator is notified</td>
+</tr>
+<tr>
+<td>First 14 days after the end (grace)</td>
+<td>A warning for everybody; nothing is blocked</td>
+</tr>
+<tr>
+<td>After the grace period</td>
+<td>Read-only: you can sign in, view, print, export, back up and upload a licence, but not enter new documents</td>
+</tr>
+</tbody>
+</table></div><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-5"><h3><span class="topic-num">1.5</span>Roles and rights</h3><p>Each user has one role. The standard roles are listed below with the names as they appear on screen.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role (as on screen)</th>
+<th>Main work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administration</td>
+<td>Users, roles, company settings, optional features. Not a finance or sales role</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>Sees the business and reports; approves</td>
+</tr>
+<tr>
+<td>Accountant</td>
+<td>Money: receipts, payments, bank, VAT, financial reports, cheques</td>
+</tr>
+<tr>
+<td>Salesman</td>
+<td>Quotations, orders, bills, customers</td>
+</tr>
+<tr>
+<td>Cashier</td>
+<td>Counter sales, cash receipts, day-end</td>
+</tr>
+<tr>
+<td>Purchase Staff</td>
+<td>Purchase orders, purchase invoices, suppliers, items</td>
+</tr>
+<tr>
+<td>Store Staff</td>
+<td>Goods receipt, delivery, stock movements and counts</td>
+</tr>
+<tr>
+<td>POS Supervisor</td>
+<td>Approves at the POS counter with a PIN</td>
+</tr>
+<tr>
+<td>HR / Payroll</td>
+<td>Employees, attendance, leave, salary</td>
+</tr>
+<tr>
+<td>Employee self-service</td>
+<td>An employee sees their own HR records</td>
+</tr>
+<tr>
+<td>Super Administrator</td>
+<td>The vendor's support team (see 1.7)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>See or change what a role may do</strong></p>
+<ol>
+<li><strong>Settings &gt; Role rights</strong>.</li>
+<li>Choose the <strong>Role</strong>.</li>
+<li>Tick the actions for each <strong>Screen</strong>.</li>
+<li>Click <strong>Save rights</strong> (or <strong>Discard changes</strong>).</li>
+</ol>
+<p><strong>Make a new role:</strong> <strong>Settings &gt; Roles</strong>, click <strong>New role</strong>, fill <strong>Role name</strong> and <strong>Role code</strong>, click <strong>Save role</strong>, then set its rights.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> some work needs two different people (the one who makes it cannot approve it), for example promotions and cheque clearance.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-6"><h3><span class="topic-num">1.6</span>Users</h3><ol>
+<li><strong>Settings &gt; Users</strong>, click <strong>New user</strong>.</li>
+<li>Fill <strong>Full name</strong>, <strong>Username</strong>, <strong>Email</strong>, <strong>Mobile number</strong>.</li>
+<li>Under <strong>Company access</strong>, tick the companies this person may work in, choose the warehouse and the default.</li>
+<li>Choose the <strong>Role</strong>. Keep <strong>Active</strong> ticked.</li>
+<li>Fill <strong>Password</strong> and <strong>Confirm password</strong>.</li>
+<li>Click <strong>Save user</strong>.</li>
+</ol>
+<p><strong>To stop a person from signing in:</strong> untick <strong>Active</strong> (left the company), or tick <strong>Locked</strong> (temporary).</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-7"><h3><span class="topic-num">1.7</span>Support access</h3><p>The vendor's support team enters only when you let them.</p>
+<ol>
+<li><strong>Settings &gt; Support access</strong>.</li>
+<li>Choose <strong>For how long</strong> (1 to 8 hours).</li>
+<li>Write <strong>Why</strong> (at least 10 characters).</li>
+<li>Click <strong>Let the support team in</strong>.</li>
+<li>Click <strong>Close it now</strong> when the work is finished. It also closes by itself when the time is over.</li>
+</ol>
+<p>Under <strong>Support sign-in</strong>, <strong>Hold the support login</strong> makes the rule strict: the support team can then sign in only while a window is open, with a 6-digit code sent to their email (valid 5 minutes, 3 tries). Their actions are marked "Vendor Support" in the audit log.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> <strong>Hold the support login</strong> cannot be switched off again from this screen. Make sure your own Administrator sign-in works first, and that email is set up under <strong>Settings &gt; Email settings</strong>.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s1-8"><h3><span class="topic-num">1.8</span>Audit records</h3><p>Under <strong>Reports</strong>, in the control and audit part:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Report</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audit trail</td>
+<td>Who changed what and when</td>
+</tr>
+<tr>
+<td>Sign-in log</td>
+<td>Sign-ins and failed attempts</td>
+</tr>
+<tr>
+<td>User activity</td>
+<td>Work done by each user</td>
+</tr>
+</tbody>
+</table></div>
+<p>These need the right on the Users screen.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch2">
+<p class="chapter-label">Chapter 2</p><h2>Company, Branch and Master Data</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Administration (company settings); Accountant (accounts); Purchase Staff and Store Staff (items).
+<strong>Licence module:</strong> Core, Accounting, Inventory. <strong>Multi-company</strong> for more than one company.
+<strong>Rights needed:</strong> the matching Settings, Accounts, Items, Customers and Suppliers screens.</p></div>
+<article class="topic" id="s2-1"><h3><span class="topic-num">2.1</span>Setup order for a new company</h3><ol>
+<li>Company and branches</li>
+<li>VAT rates and fiscal year</li>
+<li>Chart of accounts</li>
+<li>Warehouses</li>
+<li>Units, categories, brands, items</li>
+<li>Customers and suppliers</li>
+<li>Opening stock and opening balances</li>
+</ol><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-2"><h3><span class="topic-num">2.2</span>Company and branches</h3><p><strong>Company</strong></p>
+<ol>
+<li><strong>Settings &gt; Companies</strong>, click <strong>New company</strong> (or <strong>Edit</strong>).</li>
+<li><strong>Company details:</strong> Legal name, Trade licence number, <strong>Tax registration number (TRN)</strong>, Corporate tax TRN, TIN number.</li>
+<li><strong>Address:</strong> Building number, Street, City, District, Additional number, Emirate, Country code, Postal code.</li>
+<li><strong>Receipt in Arabic:</strong> company name and address in Arabic, receipt footer text in both languages.</li>
+<li><strong>Logo:</strong> click <strong>Upload logo</strong>.</li>
+<li><strong>E-invoicing:</strong> tick <strong>Enable e-invoicing</strong> only when you are ready (needs the TRN). See Chapter 10 for Saudi Arabia.</li>
+<li>Click <strong>Save company</strong>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Country</th>
+<th>Fill in particular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UAE</td>
+<td>TRN, Emirate; set Country code AE</td>
+</tr>
+<tr>
+<td>Saudi Arabia</td>
+<td>TRN, Building number, Street, District, City, Postal code, Additional number; Country code SA</td>
+</tr>
+<tr>
+<td>Qatar</td>
+<td>Trade licence number; Country code QA</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Branches:</strong> <strong>Settings &gt; Branches</strong>, choose the <strong>Company</strong>, click <strong>New branch</strong>. Fill name, code and address. One branch is the head office (<strong>Make head office</strong>). <strong>Hierarchy</strong> shows the whole structure.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-3"><h3><span class="topic-num">2.3</span>VAT rates and fiscal year</h3><p><strong>VAT rates:</strong> <strong>Settings &gt; VAT rates</strong>. Fill <strong>VAT name</strong>, <strong>Percent</strong>, <strong>Tax category</strong>, <strong>Country code</strong>, <strong>Effective from</strong>. For a Saudi zero-rated or exempt rate choose the <strong>ZATCA reason</strong>.</p>
+<p><strong>Fiscal year:</strong> <strong>Settings &gt; Fiscal years</strong>. Fill <strong>Year code</strong>, <strong>Starts on</strong>, <strong>Ends on</strong>, <strong>Status</strong>, then <strong>Save fiscal year</strong>.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> a document dated outside the fiscal year is not accepted.  </p>
+</blockquote>
+<p><strong>Number series</strong> (<strong>Settings &gt; Number series</strong>) sets the prefix and next number of each document type.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-4"><h3><span class="topic-num">2.4</span>Chart of accounts</h3><p><strong>Accounts &gt; Chart of accounts</strong> shows every group and account with Opening, Debit, Credit and Balance. <strong>Expand all</strong> opens the tree; <strong>Ledger</strong> shows the entries of one account.</p>
+<ul>
+<li><strong>New group:</strong> Group name, Belongs under, Display order, then <strong>Save group</strong>.</li>
+<li><strong>New account:</strong> Account name, Group, Opening balance, Account code, then <strong>Save account</strong>.</li>
+</ul>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> an account with a balance cannot be made inactive.  </p>
+</blockquote>
+<p>The system accounts (Cash In Hand, Bank In Hand, Sales Revenue, Inventory, Input VAT, Output VAT, Cost of Goods Sold and others) are already created. Which account the program uses for each purpose is set in <strong>Settings &gt; Parameters</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-5"><h3><span class="topic-num">2.5</span>Warehouses</h3><p><strong>Settings &gt; Warehouses</strong>, click <strong>New warehouse</strong>.</p>
+<ul>
+<li><strong>Warehouse name</strong>, <strong>Code</strong>, <strong>Branch</strong>, address and contact.</li>
+<li><strong>Type:</strong> choose a suggestion or type your own, for example Main, Van, Project site, Damaged.</li>
+<li><strong>Allow negative stock:</strong> leave it off unless you really need to issue below zero.</li>
+</ul>
+<p>Click <strong>Save warehouse</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-6"><h3><span class="topic-num">2.6</span>Units</h3><p><strong>Items &gt; Units</strong>, click <strong>New unit</strong>.</p>
+<ul>
+<li><strong>Unit name</strong>, <strong>Code</strong>, <strong>Short name</strong> (for example Piece, Carton, Kilogram).</li>
+<li><strong>UN/ECE code:</strong> needed only for e-invoices.</li>
+<li><strong>Allow decimal quantities</strong> and <strong>Decimal places:</strong> for weighed goods such as 1.250 kg.</li>
+</ul>
+<p>Click <strong>Save unit</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-7"><h3><span class="topic-num">2.7</span>Items</h3><p><strong>Items &gt; Items</strong>, click <strong>New item</strong>.</p>
+<ol>
+<li><strong>Item information:</strong> Item code, <strong>Product type</strong>, name in English and Arabic, Category, Brand, Base unit, VAT, Default supplier.</li>
+<li><strong>Options:</strong> <strong>Batch item</strong> (stock by batch number), <strong>Expiry item</strong> (expiry dates), <strong>Active</strong>.</li>
+<li><strong>Serial numbers and warranty:</strong> <strong>Serial tracked</strong>, customer and supplier warranty in months.</li>
+<li><strong>Stock level:</strong> Reorder level, Minimum, Maximum.</li>
+<li><strong>Unit information:</strong> <strong>Add unit</strong> for each pack size with its <strong>Conversion to base</strong> (for example Carton = 24 Piece).</li>
+<li><strong>Barcode information:</strong> <strong>Add barcode</strong> for each unit.</li>
+<li><strong>Price information:</strong> Cost, Retail price, Wholesale price, MRP, Min sell price, Max sell price, <strong>VAT included</strong>.</li>
+<li>Click <strong>Save item</strong>. You can then click <strong>Print barcodes</strong> or <strong>Not now</strong>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock</td>
+<td>Goods you keep and count</td>
+</tr>
+<tr>
+<td>Non Stock</td>
+<td>Something sold that you do not count</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Labour or a charge; no stock and no cost</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note note-tip"><p><strong>Tip:</strong> many items at once: <strong>Items &gt; Import items</strong>.  </p>
+<p><strong>Warning:</strong> goods past their expiry date cannot be sold.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-8"><h3><span class="topic-num">2.8</span>Weighing-scale items</h3><ol>
+<li><strong>Items &gt; Scale prefixes:</strong> set the barcode prefix, length, whether the barcode carries the <strong>price</strong> or the <strong>weight</strong>, and where each part sits. Click <strong>Save prefix</strong>.</li>
+<li><strong>Items &gt; Scale items:</strong> choose the item, set <strong>PLU</strong>, <strong>Department</strong>, <strong>Sold in</strong>, <strong>Price mode</strong>, <strong>Barcode prefix</strong>, label names and <strong>Shelf life</strong>. Click <strong>Save scale item</strong>.</li>
+<li><strong>Items &gt; Scales</strong> and <strong>Items &gt; Scale export formats</strong> define your scales and the file sent to them.</li>
+</ol>
+<p>When a scale label is scanned at the counter, the program reads the item and the weight or price from the barcode.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-9"><h3><span class="topic-num">2.9</span>Customers and suppliers</h3><p><strong>Sales &gt; Customers</strong> (or <strong>Purchases &gt; Suppliers</strong>), click <strong>New customer</strong> (<strong>New supplier</strong>).</p>
+<ol>
+<li>Name, Name (Arabic), <strong>Type</strong>, Code, contact details.</li>
+<li><strong>Address:</strong> Address, City, State or emirate, Country code, Postal code.</li>
+<li><strong>Tax and status:</strong> <strong>VAT registered</strong>, <strong>VAT number (TRN)</strong>, Commercial licence number.</li>
+<li><strong>Account and credit:</strong> Account group, Currency, <strong>Opening balance</strong>, <strong>Credit limit</strong>, <strong>Credit days</strong>, Payment terms.</li>
+<li>Saudi business customers: fill <strong>ZATCA buyer details</strong> on the customer screen (Building number, Street, District, Additional number, Country code, Additional ID type and number).</li>
+<li>Click <strong>Save customer</strong> (<strong>Save supplier</strong>).</li>
+</ol>
+<p>Each customer and supplier gets their own ledger account.</p>
+<blockquote class="note note-tip"><p><strong>Tip:</strong> a bill on credit is refused when it would take the customer over the credit limit. A limit of 0 means no limit.  </p>
+</blockquote>
+<p>Lists can be imported with <strong>Import from file</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s2-10"><h3><span class="topic-num">2.10</span>Opening stock</h3><p><strong>Items &gt; Opening stock</strong> (or <strong>Items &gt; Import opening stock</strong>) records the goods you already have, with their cost.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (Opening stock)</strong><br />
+Dr Inventory<br />
+Cr Opening Balance Equity  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch3">
+<p class="chapter-label">Chapter 3</p><h2>Purchasing and Payables</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Purchase Staff, Store Staff (goods receipt), Accountant (payments).
+<strong>Licence module:</strong> Sales and purchase (in every package). <strong>PDC</strong> for cheques.
+<strong>Rights needed:</strong> Purchase orders, Goods receipts, Purchase invoices, Purchase returns, Payments made, Supplier refunds.</p></div>
+<article class="topic" id="s3-1"><h3><span class="topic-num">3.1</span>The flow</h3><p><strong>Purchase order → Goods receipt → Purchase invoice → Supplier payment</strong></p>
+<p>The order and the goods receipt are optional. You can enter a purchase invoice directly; then the goods enter stock with the invoice.</p>
+<p>Most documents are first a <strong>draft</strong> (it changes nothing) and then <strong>posted</strong> (stock and accounts change). To correct a posted document, <strong>cancel</strong> it with a reason and enter it again.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-2"><h3><span class="topic-num">3.2</span>Purchase order</h3><p><strong>Purchases &gt; Purchase orders</strong>, click <strong>New order</strong>.</p>
+<ol>
+<li>Choose the <strong>Supplier</strong>, <strong>Order date</strong>, <strong>Delivery expected</strong>, validity, <strong>Receive into</strong> warehouse.</li>
+<li>Add items with Unit, Qty, Cost, VAT. <strong>Paste a list</strong> adds many items at once. <strong>Free quantity and discount columns</strong> shows those columns.</li>
+<li>Fill <strong>Other charges</strong> and <strong>Round off</strong> if needed.</li>
+<li>Click <strong>Save draft</strong>, or <strong>Save and approve</strong> (needs the approve right).</li>
+</ol>
+<p>Later: <strong>Receive goods</strong> opens a goods receipt for the order. <strong>Close order</strong> stops further receiving; <strong>Cancel order</strong> cancels it. A reason is asked.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry:</strong> none. A purchase order changes neither stock nor accounts.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-3"><h3><span class="topic-num">3.3</span>Goods receipt</h3><p><strong>Purchases &gt; Goods receipts</strong>. The list <strong>Orders waiting for goods</strong> has a <strong>Receive</strong> button on each order; or click <strong>New receipt</strong>.</p>
+<ol>
+<li>Choose the <strong>Supplier</strong> and <strong>Against order</strong> (or "No order: goods that were not ordered").</li>
+<li>Fill <strong>Date received</strong>, <strong>Receive into</strong>, the supplier's delivery note number and date.</li>
+<li>Enter the quantity in <strong>Receiving</strong>. <strong>Receive all balances</strong> fills everything still due. Record <strong>Rejected</strong> and <strong>Free</strong> quantities.</li>
+<li>For batch and expiry items fill <strong>Batch</strong>, <strong>Mfg date</strong>, <strong>Expiry</strong>; choose the <strong>Rack</strong> if you use racks.</li>
+<li>Click <strong>Save draft</strong>, then <strong>Post receipt</strong>.</li>
+</ol>
+<p>If the supplier will deliver no more, tick <strong>The supplier will deliver no more: close the order</strong>.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (Goods receipt)</strong><br />
+Dr Inventory<br />
+Cr Goods Received Not Invoiced  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-4"><h3><span class="topic-num">3.4</span>Purchase invoice</h3><p><strong>Purchases &gt; Purchase Bills</strong>. Click <strong>Enter invoice</strong> beside a waiting receipt, or <strong>New invoice</strong>.</p>
+<ol>
+<li>Choose the <strong>Supplier</strong>; type the <strong>Supplier's invoice no.</strong>, <strong>Invoice date</strong>, <strong>Due date</strong>.</li>
+<li>Choose <strong>Payment mode</strong>: Cash or Credit.</li>
+<li><strong>Add receipts</strong> to bill goods already received. For goods bought directly, choose the warehouse in <strong>Goods bought directly go into</strong>.</li>
+<li>Check quantities, prices, discounts and VAT. Add <strong>Other charges</strong> and <strong>Round off</strong>.</li>
+<li>Choose a <strong>Project</strong> if the purchase belongs to one.</li>
+<li>Click <strong>Save draft</strong>, then <strong>Post invoice</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (goods bought directly)</strong><br />
+Dr Inventory (goods, after discount)<br />
+Dr Input VAT<br />
+Cr Supplier  </p>
+<p><strong>Accounting entry (goods already received on a goods receipt)</strong><br />
+Dr Goods Received Not Invoiced<br />
+Dr or Cr Purchase Account (difference between the invoice price and the receipt price)<br />
+Dr Input VAT<br />
+Cr Supplier  </p>
+<p><strong>Accounting entry (other charges such as freight)</strong><br />
+Dr Purchase Account. Charges are an expense; they are not added to the cost of the item.  </p>
+<p><strong>Accounting entry (cash purchase):</strong> the invoice entry above, then a payment entry: Dr Supplier, Cr Cash In Hand.  </p>
+</blockquote>
+<p>After posting you can click <strong>Pay supplier</strong>, <strong>Return goods</strong> or <strong>Print barcodes</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-5"><h3><span class="topic-num">3.5</span>Purchase return</h3><p><strong>Purchases &gt; Purchase returns</strong>, click <strong>New return</strong> (or <strong>Return goods</strong> on the invoice).</p>
+<ol>
+<li>Choose the <strong>Supplier</strong> and the <strong>Purchase invoice</strong>.</li>
+<li>Choose the <strong>Return date</strong>, <strong>Goods leave from</strong> warehouse and <strong>Reason for the return</strong>.</li>
+<li>Enter <strong>Return qty</strong> (or <strong>Return everything left</strong>).</li>
+<li>Click <strong>Save draft</strong>, then <strong>Post return</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (Purchase return)</strong><br />
+Dr Supplier<br />
+Cr Inventory (at the cost the goods came in)<br />
+Cr Input VAT<br />
+Dr or Cr Purchase Account (only if the price differs from that cost)  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-6"><h3><span class="topic-num">3.6</span>Supplier payments</h3><p><strong>Purchases &gt; Payments made</strong>, click <strong>Settle supplier bills</strong>.</p>
+<ol>
+<li>Choose the <strong>Supplier</strong> (the amount owed is shown beside the name).</li>
+<li>Fill <strong>Payment date</strong>, <strong>Paid by</strong> (<strong>Cash</strong>, <strong>Bank</strong> or <strong>Cheque</strong>), the account, <strong>Reference</strong>.</li>
+<li>Enter the amount against each invoice in <strong>Pay now</strong>, or use <strong>Pay all</strong>.</li>
+<li>Click <strong>Record payment</strong>.</li>
+</ol>
+<p><strong>Paying by cheque:</strong> under <strong>Paid by</strong> click <strong>Cheque</strong>, fill <strong>Cheque number</strong>, <strong>Cheque date</strong>, <strong>Due date</strong>, then <strong>Register cheque</strong>. The cheque goes to the cheque register (Chapter 9).</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (cash or bank payment)</strong><br />
+Dr Supplier<br />
+Cr Cash In Hand or the bank account  </p>
+<p><strong>Warning:</strong> a registered cheque is not yet money paid. The invoice is settled when the cheque is cleared (Chapter 9).  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-7"><h3><span class="topic-num">3.7</span>Supplier refunds</h3><p>Use this when the supplier gives money back (for example after a return of goods you had already paid for).</p>
+<ol>
+<li><strong>Purchases &gt; Supplier refunds</strong>, click <strong>New refund</strong>.</li>
+<li>Choose the <strong>Supplier</strong>, <strong>Refund date</strong>, <strong>Received by</strong> (Cash or Bank), <strong>Received into</strong>, <strong>Amount</strong>.</li>
+<li>Click <strong>Record refund</strong>.</li>
+</ol>
+<p>The refund cannot be more than the supplier owes you. To undo it, open it, write the reason and click <strong>Cancel refund</strong>.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry</strong><br />
+Dr Cash or Bank<br />
+Cr Supplier  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s3-8"><h3><span class="topic-num">3.8</span>What you owe</h3><p>Under <strong>Reports</strong>: <strong>Supplier statement</strong>, <strong>Supplier ageing</strong>, <strong>Supplier open bills</strong>, <strong>Payments made</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch4">
+<p class="chapter-label">Chapter 4</p><h2>Sales, Free Goods, Promotions and Loyalty</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Salesman, Store Staff (picking and delivery), Accountant (receipts), Manager (approvals).
+<strong>Licence module:</strong> Sales and purchase. <strong>Picking</strong>, <strong>Promotions</strong>, <strong>Loyalty</strong> are separate modules.
+<strong>Rights needed:</strong> the matching Sales screens.</p></div>
+<article class="topic" id="s4-1"><h3><span class="topic-num">4.1</span>The flow</h3><p><strong>Quotation → Sales order → Pick list → Delivery note → Sales bill → Payment received</strong></p>
+<p>You may start at any step. A shop can make a <strong>Sales bill</strong> directly.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Stock</th>
+<th>Accounts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quotation, Sales order, Pick list</td>
+<td>No change</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>Delivery note</td>
+<td>Goods go out</td>
+<td>No change</td>
+</tr>
+<tr>
+<td>Sales bill</td>
+<td>Goods go out (if not already delivered)</td>
+<td>Sale, VAT and cost are entered</td>
+</tr>
+</tbody>
+</table></div><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-2"><h3><span class="topic-num">4.2</span>Quotation</h3><p><strong>Sales &gt; Sales quotations</strong>, click <strong>New quotation</strong>.</p>
+<ol>
+<li>Choose the <strong>Customer</strong>, or "Not a customer yet" and type the <strong>Prospect name</strong>.</li>
+<li>Fill <strong>Quotation date</strong>, <strong>Valid until</strong>, terms and remarks. <strong>Check stock in</strong> shows stock of a warehouse.</li>
+<li>Add items, quantity, price, discount.</li>
+<li>Click <strong>Save quotation</strong>. Use <strong>Print</strong> to give it to the customer, and <strong>Mark as sent</strong>.</li>
+</ol>
+<p>When the customer answers: <strong>Create sales order</strong>, <strong>Create sales bill</strong>, or <strong>Mark as rejected</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-3"><h3><span class="topic-num">4.3</span>Sales order</h3><p><strong>Sales &gt; Sales orders</strong>, click <strong>New order</strong>.</p>
+<ol>
+<li>Choose the <strong>Customer</strong>, their order number, <strong>Order date</strong>, <strong>Delivery date</strong>, <strong>Deliver from</strong>.</li>
+<li>Add the items.</li>
+<li>Click <strong>Save draft</strong>, or <strong>Save and confirm</strong>.</li>
+</ol>
+<p>On a confirmed order: <strong>Create delivery note</strong> or <strong>Create sales bill</strong>. The columns <strong>Delivered</strong>, <strong>Billed</strong> and <strong>Left</strong> show progress.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-4"><h3><span class="topic-num">4.4</span>Pick list</h3><p><strong>Sales &gt; Pick lists</strong>.</p>
+<ol>
+<li>Choose the <strong>Sales order</strong> and click <strong>Make the pick list</strong>.</li>
+<li>Choose the <strong>Picker</strong> and click <strong>Save the picker</strong>.</li>
+<li>The picker scans or types each barcode; the <strong>Picked</strong> quantity rises. If less is picked, choose <strong>Why short?</strong></li>
+<li>Then click <strong>Make delivery note</strong>.</li>
+</ol>
+<p><strong>My picks</strong> shows your own lists. Picking on a handheld is in Chapter 6.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-5"><h3><span class="topic-num">4.5</span>Delivery note</h3><p><strong>Sales &gt; Delivery notes</strong>, click <strong>New delivery note</strong> (or create it from the order or pick list).</p>
+<ol>
+<li>Check <strong>Customer</strong>, <strong>Delivery date</strong>, <strong>Deliver from</strong>, <strong>Vehicle</strong>, <strong>Driver</strong>, <strong>Deliver to</strong>.</li>
+<li>Enter the quantities (and batch).</li>
+<li>Click <strong>Save draft</strong>, then <strong>Post delivery note</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry:</strong> none. The goods leave stock at their average cost; the books change when the bill is posted.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-6"><h3><span class="topic-num">4.6</span>Sales bill</h3><p><strong>Sales &gt; Sales bills</strong>, click <strong>New bill</strong> (or <strong>Create sales bill</strong> on a quotation, order or delivery note).</p>
+<ol>
+<li>Choose the <strong>Customer</strong> (or Walk-in customer).</li>
+<li>Choose <strong>Payment</strong> (cash, card, bank or credit), <strong>Bill date</strong>, <strong>Due date</strong>, <strong>Sold from</strong> warehouse.</li>
+<li>Add items by search or barcode. Check Qty, Price, Disc %, VAT, Batch.</li>
+<li>Optional: <strong>Project</strong>, loyalty member, <strong>Round off</strong>.</li>
+<li>Click <strong>Save draft</strong> (Ctrl+S), or <strong>Post bill</strong>.</li>
+</ol>
+<blockquote class="note note-tip"><p><strong>Tip:</strong> the screen shows the last prices you gave this customer for an item, so that you can quote the same price.  </p>
+<p><strong>Warning:</strong> a posted bill cannot be edited. Use <strong>Cancel bill</strong> with a reason, or a return or debit note.  </p>
+<p><strong>Accounting entry (credit sale)</strong><br />
+Dr Customer (net amount with VAT)<br />
+Cr Sales Revenue<br />
+Cr Output VAT<br />
+Dr Cost of Goods Sold<br />
+Cr Inventory (average cost)  </p>
+<p><strong>Accounting entry (cash, card or bank sale):</strong> the same, but Dr Cash In Hand or Bank In Hand instead of the Customer.  </p>
+</blockquote>
+<p>Service items have no stock and no cost lines.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-7"><h3><span class="topic-num">4.7</span>Free of charge (FOC) goods</h3><p><strong>Switch it on once:</strong> <strong>Settings &gt; Sales FOC</strong>: tick <strong>Allow FOC on sales</strong>, choose the <strong>Expense account for the FOC cost</strong>, set the most FOC allowed as a percentage of the paid quantity, click <strong>Save</strong>.</p>
+<p>Then type the free quantity in the <strong>FOC</strong> column of the quotation, order, delivery note or bill. The customer pays nothing for it, and the goods leave stock.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (FOC goods on a bill)</strong><br />
+Dr Free Samples / Sales Promotion (cost of the free goods)<br />
+Cr Inventory<br />
+No sales amount and no VAT line is added for the free quantity.  </p>
+</blockquote>
+<p>FOC is not given on a POS bill, a van bill or a debit note.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-8"><h3><span class="topic-num">4.8</span>Debit note and credit note</h3><p><strong>Debit note (e-invoice type 383):</strong> raises the amount of an earlier bill, for example a price difference or an extra charge.</p>
+<ol>
+<li>Open the posted bill and click <strong>Debit note</strong>.</li>
+<li>Write the <strong>Reason for the debit note</strong>.</li>
+<li>Add <strong>Service items</strong> only (a debit note takes no goods out of stock).</li>
+<li>Click <strong>Post bill</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry</strong><br />
+Dr Customer (or Cash or Bank)<br />
+Cr Sales Revenue<br />
+Cr Output VAT  </p>
+</blockquote>
+<p><strong>Credit note (e-invoice type 381)</strong> is made by a <strong>Sales return</strong>.</p>
+<ol>
+<li><strong>Sales &gt; Sales returns</strong>, click <strong>New return</strong> (or <strong>Return goods</strong> on the bill).</li>
+<li>Choose the <strong>Customer</strong> and the <strong>Sales bill</strong>, <strong>Return date</strong>, <strong>Goods come back into</strong>.</li>
+<li>Choose <strong>Money goes back as</strong>: Cash refund, Bank refund, or Credit on the customer's account.</li>
+<li>Write the reason; enter <strong>Return qty</strong> (and <strong>FOC back</strong>).</li>
+<li>Click <strong>Save draft</strong>, then <strong>Post return</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (Sales return)</strong><br />
+Dr Sales Returns<br />
+Dr Output VAT<br />
+Cr Customer, Cash or Bank<br />
+Dr Inventory, Cr Cost of Goods Sold (the goods come back at cost)<br />
+FOC goods returned: Dr Inventory, Cr Free Samples / Sales Promotion  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-9"><h3><span class="topic-num">4.9</span>Receipts, refunds and advances</h3><p><strong>Money received against bills</strong></p>
+<ol>
+<li><strong>Sales &gt; Payments received</strong>, click <strong>Receive payment</strong> (or <strong>Receive payment</strong> on a bill).</li>
+<li>Choose the <strong>Customer</strong>, <strong>Receipt date</strong>, <strong>Received by</strong> (<strong>Cash</strong>, <strong>Bank</strong> or <strong>Cheque</strong>), the account, <strong>Reference</strong>.</li>
+<li>Enter the amount against each bill in <strong>Receive now</strong>, or use <strong>Receive all</strong>.</li>
+<li>Click <strong>Record receipt</strong>. For a cheque, fill the cheque fields and click <strong>Register cheque</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry</strong><br />
+Dr Cash or Bank<br />
+Cr Customer  </p>
+</blockquote>
+<p>A receipt cannot be more than the balance of the bills.</p>
+<p><strong>Customer refunds</strong> (the customer has a credit balance)</p>
+<ol>
+<li><strong>Sales &gt; Customer refunds</strong>, <strong>New refund</strong>.</li>
+<li>Choose the customer, date, <strong>Paid by</strong>, <strong>Paid from</strong>, <strong>Amount</strong>.</li>
+<li>Click <strong>Pay refund</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry</strong><br />
+Dr Customer<br />
+Cr Cash or Bank  </p>
+</blockquote>
+<p><strong>Advances</strong> are taken on a <strong>job card</strong> or a <strong>project</strong> (Chapter 8), not on the Payments received screen.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (advance received)</strong><br />
+Dr Cash or Bank<br />
+Cr Customer Advances<br />
+Cr Output VAT  </p>
+<p><strong>When the advance is applied to the final bill:</strong> Dr Customer Advances, Dr Output VAT, Cr Customer.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-10"><h3><span class="topic-num">4.10</span>Promotions</h3><p><strong>Sales &gt; Promotions</strong>, click <strong>New promotion</strong>.</p>
+<ol>
+<li><strong>Name</strong> and <strong>Kind</strong>: percent off an item, percent off a bill, amount off an item, or Buy X Get Y.</li>
+<li><strong>First day</strong>, <strong>Last day</strong>, <strong>Where</strong> (retail, business, both), branches, customers.</li>
+<li>Choose items, categories or brands; or scan a barcode. The screen shows promo price and margin.</li>
+<li>Click <strong>Save as draft</strong> or <strong>Save &amp; Submit for Approval</strong>.</li>
+<li>A second person opens it and clicks <strong>Approve</strong> or <strong>Reject</strong>.</li>
+</ol>
+<p><strong>End this promotion</strong> stops a running one. Active promotions apply to bills by themselves. <strong>Usage report</strong> shows where they were used.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-11"><h3><span class="topic-num">4.11</span>Loyalty</h3><p><strong>Sales &gt; Loyalty</strong>.</p>
+<p><strong>Settings (once):</strong> amount spent for one point, value of one point, least points to redeem, most of a bill that points can pay, expiry days, <strong>Accounting method</strong>. Click <strong>Save settings</strong>.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> choose the accounting method before the first points are given. It is locked after that.  </p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (simple discount)</td>
+<td>Giving points makes no entry; redeeming is a discount</td>
+</tr>
+<tr>
+<td>B (deferred revenue, IFRS 15)</td>
+<td>Earn: Dr Sales Revenue, Cr Unearned Loyalty Liability. Redeem: the reverse. Expiry: Dr Liability, Cr Loyalty Forfeited Income</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Enrol:</strong> under <strong>Enrol a member</strong> fill mobile number and name, tick consent, click <strong>Enrol</strong>.</p>
+<p><strong>On a bill:</strong> type the <strong>Member's mobile number</strong>, click <strong>Find member</strong>, enter <strong>Points to use on this bill</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-12"><h3><span class="topic-num">4.12</span>Discount limits</h3><p><strong>Settings &gt; Discount limits</strong> sets the most discount (percent) each role may give. A bill above your limit can be saved as a draft; a person with a higher limit posts it.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s4-13"><h3><span class="topic-num">4.13</span>What customers owe</h3><p>Under <strong>Reports</strong>: <strong>Customer statement</strong>, <strong>Customer ageing</strong>, <strong>Customer open invoices</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch5">
+<p class="chapter-label">Chapter 5</p><h2>POS Counter and Day-End</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Cashier, POS Supervisor, Manager, Accountant (day-end).
+<strong>Licence module:</strong> <strong>POS</strong> (with a counter count) and <strong>Day-end</strong>.
+<strong>Rights needed:</strong> POS counter; POS settings (Administrator); Day-end closing.</p></div>
+<article class="topic" id="s5-1"><h3><span class="topic-num">5.1</span>Set up the counter (once)</h3><p><strong>Settings &gt; POS settings</strong>.</p>
+<ol>
+<li><strong>Counters:</strong> Name, <strong>Cash ledger (the drawer)</strong>, Warehouse, <strong>Receipt profile</strong>, open the drawer on a cash sale, Active. Click <strong>Save counter</strong>.</li>
+<li><strong>Counter rules:</strong> supervisor PIN to remove or reduce a scanned item, PIN for returns, favourites grid, item pictures, return days, auto-lock minutes. Click <strong>Save the rules</strong>.</li>
+<li><strong>Favourites grid:</strong> choose the quick buttons.</li>
+<li><strong>Customer display advertisements:</strong> add pictures.</li>
+<li><strong>Supervisors and their PIN:</strong> each supervisor opens this page and under <strong>My PIN</strong> types a <strong>New PIN (4 to 6 digits)</strong> and their password, then <strong>Save my PIN</strong>.</li>
+</ol>
+<p><strong>Settings &gt; Print settings</strong> sets the receipt paper and language.</p>
+<p>Each counter should have <strong>its own cash ledger</strong>. Also set up the day-end (5.10): the shift close uses the same Cash Over / Short and safe ledgers.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-2"><h3><span class="topic-num">5.2</span>Open a shift</h3><ol>
+<li>Open <strong>Sales &gt; POS counter</strong>.</li>
+<li>Choose the <strong>Counter</strong>.</li>
+<li>Type the <strong>Opening float in the drawer</strong>.</li>
+<li>Click <strong>Open shift</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (float, when it is more than the drawer ledger already holds)</strong><br />
+Dr Counter cash ledger<br />
+Cr Cash Safe  </p>
+<p><strong>Tip:</strong> <strong>Training</strong> mode lets a new cashier practise. Nothing is posted.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-3"><h3><span class="topic-num">5.3</span>Make a sale</h3><ol>
+<li>Scan the barcode. A weighing-scale label gives the item and the weight or price at once.</li>
+<li>No barcode: press <strong>F2</strong> (search), or tap a favourite button.</li>
+<li>Change the quantity when needed.</li>
+<li>Press <strong>Pay</strong> (F12).</li>
+</ol>
+<p><strong>Price check</strong> (F3) shows a price and stock without adding the item.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-4"><h3><span class="topic-num">5.4</span>Payment</h3><ol>
+<li>In the <strong>Pay</strong> window enter the cash given, <strong>Card</strong> amount (and <strong>Card reference</strong>), or <strong>Bank transfer</strong>. You can split one bill between them. <strong>All by card</strong> puts the whole amount on the card.</li>
+<li>Check the change.</li>
+<li>Click <strong>Pay and print</strong> (or <strong>Send to ZATCA and print</strong> where e-invoicing is on).</li>
+<li>Press <strong>New sale</strong> (F12).</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (POS sale)</strong><br />
+Dr Counter cash ledger (cash part)<br />
+Dr Bank In Hand (card and bank part)<br />
+Cr Sales Revenue, Cr Output VAT<br />
+Dr Cost of Goods Sold, Cr Inventory  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-5"><h3><span class="topic-num">5.5</span>Hold, discount, customer</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hold a bill</td>
+<td><strong>Hold</strong> (F4), write a name or note, <strong>Hold</strong></td>
+</tr>
+<tr>
+<td>Take it back</td>
+<td><strong>Recall</strong> (F6)</td>
+</tr>
+<tr>
+<td>Discount</td>
+<td><strong>Discount</strong> (F8): choose item or whole bill, percent, <strong>Apply</strong></td>
+</tr>
+<tr>
+<td>Customer or loyalty member</td>
+<td><strong>Customer</strong> (F9); add a new member or stay <strong>Walk-in</strong></td>
+</tr>
+<tr>
+<td>Reprint a receipt</td>
+<td><strong>Last bills</strong> (F7)</td>
+</tr>
+</tbody>
+</table></div><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-6"><h3><span class="topic-num">5.6</span>Supervisor approval</h3><p>When an action is above the cashier's limit (for example a large discount, or removing a scanned item when the rule is on), the <strong>Supervisor approval</strong> window opens. The supervisor chooses their name, types the <strong>PIN</strong> and a <strong>Reason</strong>, and clicks <strong>Approve</strong>.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> supervisors must never tell their PIN to a cashier. The approval is recorded under their name.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-7"><h3><span class="topic-num">5.7</span>Returns and exchange</h3><ol>
+<li>Press <strong>Return</strong> (F10).</li>
+<li>Scan or type the <strong>Bill number</strong>, click <strong>Find the bill</strong>. (<strong>Customer has no bill</strong> is for returns without a receipt and may need a supervisor.)</li>
+<li>Enter the quantities, or <strong>Return everything left</strong>.</li>
+<li>Choose how the <strong>Money goes back</strong>, or choose <strong>Exchange: sell new items</strong>.</li>
+<li>Finish and click <strong>Done</strong>.</li>
+</ol><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-8"><h3><span class="topic-num">5.8</span>Customer display</h3><p>Click <strong>Display</strong> to open the customer screen and move that window to the second monitor. It shows the items, the total and your advertisements.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-9"><h3><span class="topic-num">5.9</span>Close the shift</h3><ol>
+<li>Click <strong>Close shift</strong>.</li>
+<li>Count the cash in the drawer, <strong>the float included</strong>, note by note and coin by coin.</li>
+<li>Enter the <strong>Card machine batch total</strong> and the <strong>Float left in the drawer for the next shift</strong>.</li>
+<li>Write a <strong>Note</strong> if the count is not right.</li>
+<li>Click <strong>Close shift</strong>.</li>
+<li>Click <strong>Print Z-report (80 mm)</strong> or <strong>Z-report PDF (A4)</strong>.</li>
+</ol>
+<p>This is a <strong>blind close</strong>: the expected cash is shown only after you close.</p>
+<p><strong>Reports</strong> on the counter screen shows the <strong>X-report</strong> of an open shift and the <strong>Z-report</strong> of closed shifts.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (cash short)</strong><br />
+Dr Cash Over / Short, Cr Counter cash ledger  </p>
+<p><strong>Accounting entry (cash over)</strong><br />
+Dr Counter cash ledger, Cr Cash Over / Short  </p>
+<p><strong>Accounting entry (money taken out of the drawer)</strong><br />
+Dr Cash Safe or bank, Cr Counter cash ledger  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-10"><h3><span class="topic-num">5.10</span>Day-end closing</h3><p>Day-end closes one cash ledger for one day. Use it for cash taken outside the POS as well.</p>
+<p><strong>Setup (once):</strong> <strong>Accounts &gt; Day-end closing</strong>, click <strong>Setup</strong>: choose the <strong>Cash Over / Short ledger</strong>, the <strong>Deposit ledger (Cash Safe or a bank)</strong>, the <strong>Difference the Cashier may close alone</strong>, and the two rules about draft documents and unclosed earlier days. Click <strong>Save the setup</strong>.</p>
+<p><strong>Every day</strong></p>
+<ol>
+<li><strong>Accounts &gt; Day-end closing</strong>.</li>
+<li>Choose the <strong>Cash ledger</strong> and <strong>Business date</strong>, click <strong>Calculate the day</strong>.</li>
+<li>Check <strong>Before the close</strong>: open any draft listed.</li>
+<li>Type how many of each note and coin under <strong>Cash count</strong>.</li>
+<li>Enter <strong>Float to keep for tomorrow</strong> and the card batch total, click <strong>Check the count</strong>.</li>
+<li>If there is a difference, write the <strong>Reason</strong> (at least 5 characters).</li>
+<li>Click <strong>Close the day</strong> and confirm.</li>
+<li><strong>Download PDF</strong> or print on the 80 mm roll.</li>
+</ol>
+<p>A difference above the cashier's limit must be closed by a Manager, the Accountant or the Administrator. A closed day can be re-opened only with a reason of at least 20 characters.</p>
+<p>The accounting entries are the same as in 5.9: Cash Over / Short for the difference, and Dr deposit ledger, Cr cash ledger for the money deposited.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s5-11"><h3><span class="topic-num">5.11</span>Keyboard keys at the counter</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F2</td>
+<td>Search an item</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Price check</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Hold the bill</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Recall a held bill</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Last bills</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Discount</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Customer and loyalty</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Return or exchange</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Pay; New sale</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Close the open window</td>
+</tr>
+</tbody>
+</table></div><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch6">
+<p class="chapter-label">Chapter 6</p><h2>Handheld (PDT)</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Store Staff (scanning), Manager (approval of counts, handheld list).
+<strong>Licence module:</strong> <strong>PDT</strong>, with a number of handhelds. Switched on under <strong>Settings &gt; Optional features</strong>.
+<strong>Rights needed:</strong> the handheld screen, price check, stock count scanning and PDT receiving, as needed.</p></div>
+<article class="topic" id="s6-1"><h3><span class="topic-num">6.1</span>What a handheld needs</h3><ul>
+<li>An Android handheld with a barcode scanner (or a phone with a camera), using <strong>Chrome</strong>.</li>
+<li>The <strong>https</strong> address of EasyPick on your Wi-Fi.</li>
+<li>The scanner set to type like a keyboard and to press <strong>Enter</strong> after the barcode.</li>
+</ul>
+<p>Your installer sets up the scanner for your make of handheld.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> do not use an incognito or private tab. The handheld would forget its registration and its waiting scans.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s6-2"><h3><span class="topic-num">6.2</span>First sign-in and registration</h3><ol>
+<li>Open <code>&lt;your EasyPick address&gt;/pdt</code> and sign in with your own user name and password.</li>
+<li>The first time, under <strong>Register this handheld</strong>, type a name such as <code>PDT-01</code> and press <strong>Register</strong>.</li>
+<li><strong>Choose the warehouse</strong>.</li>
+<li>In Chrome use <strong>Add to Home screen</strong> for a quick icon.</li>
+</ol>
+<p>The licence limits the number of <strong>active</strong> handhelds. A Manager can rename a handheld or make a lost one inactive under <strong>Items &gt; Handhelds</strong>.</p>
+<p><strong>Language:</strong> the <strong>عربي / English</strong> button switches the handheld screens.</p>
+<p><strong>Weak Wi-Fi:</strong> when the top bar shows <strong>OFFLINE</strong>, keep scanning; the scans are sent when the connection returns. Wait for the connection before you finish or post.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s6-3"><h3><span class="topic-num">6.3</span>Price and stock check</h3><ol>
+<li>Open <strong>Price &amp; stock check</strong> and scan an item (scale labels work too).</li>
+<li>Read the price (with and without VAT) and the stock.</li>
+<li>Press <strong>Scan next item</strong>.</li>
+</ol><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s6-4"><h3><span class="topic-num">6.4</span>Stock count</h3><p><strong>Prepare (office):</strong> <strong>Items &gt; Stock counts</strong>, new count: <strong>Warehouse</strong>, <strong>What to count</strong> (everything, racks, categories or items), and optional <strong>Zones</strong> with the person who counts each one. Save it and start the count.</p>
+<p><strong>Count (handheld):</strong></p>
+<ol>
+<li>Open the stock count and choose your zone.</li>
+<li>Scan each item. <strong>+1</strong> adds one more; <strong>Manual Qty</strong> sets the quantity for the next scan; <strong>Undo last</strong> removes a wrong scan.</li>
+<li>For a batch found on the shelf, use <strong>New batch</strong> and give its expiry.</li>
+<li>Press <strong>Done here</strong> or <strong>Zone done</strong>.</li>
+</ol>
+<p>Several people can count at the same time. Selling can continue: the stock at the <strong>first scan</strong> of each item is remembered, and only the difference from that figure is posted.</p>
+<p><strong>Approve (office):</strong> <strong>Items &gt; Counts to approve</strong>.</p>
+<ol>
+<li>Check <strong>Counted</strong>, <strong>Snapshot</strong>, <strong>Variance</strong> and <strong>Value diff</strong>.</li>
+<li>If needed, tick items and press <strong>Send for recount</strong>.</li>
+<li>Press <strong>Approve and post</strong>.</li>
+</ol>
+<p>Under <strong>Settings</strong> on the Stock counts screen you can require that the person who started a count cannot approve it.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (count differences, posted as a stock adjustment)</strong><br />
+Shortage: Dr Stock Adjustment, Cr Inventory<br />
+Excess: Dr Inventory, Cr Stock Adjustment  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s6-5"><h3><span class="topic-num">6.5</span>Receiving</h3><p>Receiving works against an open <strong>purchase order</strong> or a <strong>store transfer</strong> (store issue) on the way.</p>
+<ol>
+<li>Open <strong>PO &amp; store receiving</strong> on the handheld and choose the order or transfer.</li>
+<li>Scan the items. Give <strong>Batch number</strong> and <strong>Expiry</strong> when asked.</li>
+<li>Type the <strong>Supplier delivery note no.</strong> if you have it.</li>
+<li>Finish with <strong>Save draft</strong>, or <strong>Post now</strong> if you have the right.</li>
+<li><strong>Print the receiving sheet</strong> to see ordered against received.</li>
+</ol>
+<p>You cannot receive more than was ordered or sent. The accounting entry of a purchase order receipt is the same as in 3.3.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s6-6"><h3><span class="topic-num">6.6</span>Picking</h3><ol>
+<li>Open <strong>Picking</strong> on the handheld. <strong>Mine</strong> shows your lists; <strong>Other lists</strong> the rest.</li>
+<li>Scan each item. <strong>Pick without scan</strong> is for items without a barcode.</li>
+<li>Press <strong>Save</strong> as you go, add a note for the office if needed, then <strong>Mark picked</strong>.</li>
+</ol>
+<p>The office then makes the delivery note (4.4).</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch7">
+<p class="chapter-label">Chapter 7</p><h2>Van Sales</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> van salesman (<strong>My van</strong>), Manager and Accountant (loads, expenses, settlement).
+<strong>Licence module:</strong> <strong>Van Sales</strong> (an add-on with a number of vans and of van salesmen).
+<strong>Rights needed:</strong> Vans, Van loads, Van expenses, Van settlement, My van.</p></div>
+<article class="topic" id="s7-1"><h3><span class="topic-num">7.1</span>Set up</h3><p><strong>Van Sales &gt; Vans</strong>, <strong>New van</strong>:</p>
+<ol>
+<li>Van code, vehicle number, <strong>Prices</strong>, <strong>Salesman</strong>, <strong>Driver</strong>.</li>
+<li><strong>Cash account of the van</strong>, largest credit bill.</li>
+<li>The warehouses for good and damaged goods that are unloaded.</li>
+<li><strong>Expense account</strong> and <strong>Van stock shortage account</strong>.</li>
+<li><strong>Save</strong>.</li>
+</ol>
+<p><strong>GPS rules</strong> sets how near the shop a check-in must be. Each supervisor sets a <strong>Supervisor PIN</strong>.</p>
+<p><strong>Van Sales &gt; Van routes</strong>, <strong>New route</strong>: the customers of each week day. <strong>Pin the shop</strong> saves its location.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s7-2"><h3><span class="topic-num">7.2</span>Load the van</h3><ol>
+<li><strong>Van Sales &gt; Van loads</strong>, <strong>New load-out</strong>.</li>
+<li>Choose the <strong>Van</strong>, add items and quantities, press <strong>Send to the van</strong>.</li>
+<li>The salesman opens <strong>My van</strong>, counts what is waiting, types what was <strong>found</strong> and presses <strong>Confirm</strong>.</li>
+</ol>
+<p>Goods on the way are shown until the salesman confirms them.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s7-3"><h3><span class="topic-num">7.3</span>The salesman&#x27;s day (My van)</h3><ol>
+<li><strong>Start the trip</strong>: odometer and change money received.</li>
+<li>Open the next shop of <strong>Today's route</strong> and <strong>Check in</strong>. (<strong>Another customer</strong> or <strong>New customer</strong> for others.)</li>
+<li><strong>Make a bill:</strong> add items, discount, cash received, press <strong>MAKE THE BILL</strong>.</li>
+<li><strong>Collect money:</strong> amount, cash or cheque, <strong>RECEIVE THE MONEY</strong> or <strong>REGISTER THE CHEQUE</strong>.</li>
+<li><strong>Return:</strong> choose the goods, mark <strong>Damaged</strong> if so, press <strong>MAKE THE RETURN</strong>.</li>
+<li>No sale: choose the reason, <strong>Record no sale and check out</strong>.</li>
+<li><strong>Expenses</strong> (fuel, parking): what for, amount, VAT inside, photo of the receipt, <strong>Save the expense</strong>.</li>
+<li><strong>End the trip</strong>.</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> a van never sells what it does not carry.  </p>
+</blockquote>
+<p>Van bills and returns make the same entries as 4.6 and 4.8; cash goes into the van's cash account.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s7-4"><h3><span class="topic-num">7.4</span>Expenses and settlement</h3><p><strong>Van Sales &gt; Van expenses:</strong> approve or <strong>Reject</strong> each waiting expense.</p>
+<p><strong>Van Sales &gt; Van settlement:</strong></p>
+<ol>
+<li>Choose a trip under <strong>Trips waiting for settlement</strong>.</li>
+<li>Count the stock left: <strong>All found</strong>, or type what was found.</li>
+<li>Type <strong>Cash counted</strong> and the <strong>Float kept in the van for tomorrow</strong>; give a reason for any difference.</li>
+<li>Press <strong>Settle the trip</strong>, then print or <strong>Download PDF</strong>.</li>
+</ol>
+<p>To bring goods back to the warehouse use <strong>Unload a van</strong> and then <strong>Receive into the warehouse</strong>.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entries at settlement</strong><br />
+Expenses: Dr expense account, Dr Input VAT, Cr van cash<br />
+Missing stock: Dr van stock shortage account, Cr Inventory<br />
+Cash short: Dr Cash Over / Short, Cr van cash (cash over is the reverse)<br />
+Cash handed in: Dr Cash Safe or bank, Cr van cash  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch8">
+<p class="chapter-label">Chapter 8</p><h2>Projects, Job Cards and CRM</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Manager and project staff, technicians, sales people.
+<strong>Licence modules:</strong> <strong>Projects</strong>, <strong>Job cards</strong>, <strong>Claims</strong>, <strong>Serial and warranty</strong>, <strong>CRM</strong>.
+<strong>Rights needed:</strong> the matching screens.</p></div>
+<article class="topic" id="s8-1"><h3><span class="topic-num">8.1</span>Projects</h3><p><strong>Projects &gt; Projects</strong>, <strong>New project</strong>: code, name, customer, manager, contract reference, site, dates, <strong>Contract value</strong>. Press <strong>Create project</strong>.</p>
+<p>On the project screen:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost budget</td>
+<td>Material, Labour, Subcontract, Expenses, then <strong>Save budget</strong></td>
+</tr>
+<tr>
+<td>Milestones</td>
+<td>Title, percentage or amount, expected billing date, <strong>Save milestone</strong></td>
+</tr>
+<tr>
+<td>Bill a milestone</td>
+<td>Choose the Service item and warehouse, <strong>Prepare the bill</strong>, then post the sales bill</td>
+</tr>
+<tr>
+<td>Advance</td>
+<td><strong>Receive the advance</strong> under "Take an advance"</td>
+</tr>
+<tr>
+<td>Costs</td>
+<td>Choose the project on purchase invoices and vouchers</td>
+</tr>
+<tr>
+<td>Review</td>
+<td><strong>Profitability</strong>, <strong>Budget against actual</strong>, <strong>Open advances</strong>, <strong>Reconciliation</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note note-entry"><p><strong>Accounting entry (project advance)</strong><br />
+Dr Cash or Bank, Cr Customer Advances, Cr Output VAT  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s8-2"><h3><span class="topic-num">8.2</span>Job cards (repairs)</h3><p><strong>Settings once:</strong> <strong>Settings &gt; Optional features &gt; Job card settings</strong>: repair warranty days, whether an advance is a real receipt with VAT, the service item for labour, when the customer's approval is needed.</p>
+<p><strong>Receive a device:</strong> <strong>Sales &gt; Job cards</strong>, <strong>Receive a device</strong>. If you sold it, find it by serial number. Fill customer, device, serial or IMEI, accessories, condition, the problem, expected date, technician. Press <strong>Receive the device</strong>. Print the <strong>Device receipt</strong> for the customer and the <strong>Job sheet</strong> for the workshop.</p>
+<p><strong>Work on the job:</strong></p>
+<ol>
+<li><strong>Estimate:</strong> add Labour, Part and Other lines, <strong>Save the estimate</strong>.</li>
+<li><strong>Record the approval</strong> of the customer (in person, phone, message).</li>
+<li><strong>Prepare the delivery note</strong> to issue spare parts from stock.</li>
+<li>If it goes to an outside workshop: <strong>Send to the outside party</strong>, later <strong>Received back</strong>.</li>
+<li>Change the <strong>Status</strong> as the work moves.</li>
+<li><strong>Take an advance</strong> when the customer pays before collection.</li>
+</ol>
+<p><strong>Finish:</strong> <strong>Prepare the sales bill</strong>, post it, then <strong>Hand the device back</strong>: who collected it, then <strong>Deliver</strong>.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> never write the customer's device pass code on the job card.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s8-3"><h3><span class="topic-num">8.3</span>Warranty and service claims</h3><ul>
+<li><strong>Sales &gt; Warranty lookup:</strong> find a serial number to see the sale and the warranty; start a <strong>New claim</strong> or <strong>New job card</strong> from it.</li>
+<li><strong>Sales &gt; Service claims:</strong> <strong>New claim</strong>, record the warranty decision and status.</li>
+<li><strong>Supplier recovery:</strong> when the supplier pays back or credits you, fill <strong>Record a recovery</strong> and press <strong>Book the recovery</strong>.</li>
+</ul>
+<blockquote class="note note-entry"><p><strong>Accounting entry (claim recovery):</strong> Dr Supplier, Cr Warranty Recovery; when money is received also Dr Bank or Cash, Cr Supplier. Registering a claim posts nothing.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s8-4"><h3><span class="topic-num">8.4</span>CRM</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CRM &gt; CRM leads</strong></td>
+<td><strong>New lead</strong>: name, company, mobile, source, rating, expected value, owner</td>
+</tr>
+<tr>
+<td><strong>CRM &gt; CRM pipeline</strong></td>
+<td>Move a lead between stages; a lost lead needs a reason</td>
+</tr>
+<tr>
+<td>Lead screen</td>
+<td><strong>Add an activity</strong> and the next follow-up; <strong>New quotation</strong>; <strong>Make a customer</strong></td>
+</tr>
+<tr>
+<td><strong>CRM &gt; CRM follow-ups</strong></td>
+<td>What you have to do and when</td>
+</tr>
+<tr>
+<td><strong>CRM &gt; Customer tickets</strong></td>
+<td><strong>New ticket</strong> for a complaint or request, with priority and handler; open a job card or warranty claim from it</td>
+</tr>
+<tr>
+<td><strong>CRM &gt; CRM settings</strong></td>
+<td>Hours allowed (SLA) for each ticket priority</td>
+</tr>
+<tr>
+<td>Customer 360 view</td>
+<td>Money owed by age, contacts, deals and history of one customer</td>
+</tr>
+</tbody>
+</table></div>
+<p>CRM makes no accounting entry.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch9">
+<p class="chapter-label">Chapter 9</p><h2>Accounting, Banking, Cheques and Period Closing</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Accountant, Manager (approvals), Administration (unlocking).
+<strong>Licence modules:</strong> <strong>Accounting</strong> (every package), <strong>Bank reconciliation</strong>, <strong>PDC</strong>.
+<strong>Rights needed:</strong> the Accounts, PDC and report screens; some actions need special rights.</p></div>
+<article class="topic" id="s9-1"><h3><span class="topic-num">9.1</span>Vouchers</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Voucher</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accounts &gt; Journal vouchers</strong></td>
+<td>Any adjustment: debit and credit lines</td>
+</tr>
+<tr>
+<td><strong>Accounts &gt; Payment vouchers</strong></td>
+<td>Money paid out for an expense</td>
+</tr>
+<tr>
+<td><strong>Accounts &gt; Receipt vouchers</strong></td>
+<td>Money received that is not against a sales bill</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>New voucher</strong>: date, description, lines (and project if any). Debit and credit must be equal.</li>
+<li><strong>Save draft</strong>, or <strong>Save and post</strong>.</li>
+<li><strong>Accounts &gt; Pending posting</strong> lists vouchers waiting to be posted when your company requires a posting right.</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> a posted voucher is never edited or deleted. Use <strong>Void voucher</strong> with a reason of at least 10 characters: the program posts the reversal.  </p>
+<p><strong>Tip:</strong> pay suppliers and receive from customers through <strong>Payments made</strong> and <strong>Payments received</strong>, not through vouchers, so that bills are settled.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s9-2"><h3><span class="topic-num">9.2</span>Restricted ledgers</h3><p>An account can be marked <strong>Restricted</strong> (for example salaries). It is shown only to users whose role has the right to see confidential ledgers (VIEW_CONFIDENTIAL_LEDGERS). Others do not see these accounts or the totals that would reveal them.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s9-3"><h3><span class="topic-num">9.3</span>Bank statements and reconciliation</h3><ol>
+<li><strong>Accounts &gt; Bank statements</strong>, <strong>Import statement</strong>: choose the bank account and the CSV or Excel file, say which column is which, <strong>Check the file</strong>, then <strong>Import</strong>.</li>
+<li><strong>Accounts &gt; Bank reconciliation</strong>: choose the account, tick the correct <strong>Suggested matches</strong> and confirm; match the rest by hand.</li>
+<li>For a bank charge or interest not yet in the books, choose what it is and press <strong>Post and match</strong>.</li>
+<li><strong>Accounts &gt; Reconciliation statement</strong>: choose the date, <strong>Calculate</strong>, then <strong>Confirm and finalize</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry</strong><br />
+Bank charge: Dr Bank Charges, Dr Input VAT (if included), Cr Bank<br />
+Interest received: Dr Bank, Cr Bank Interest Received  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s9-4"><h3><span class="topic-num">9.4</span>Post-dated cheques (PDC)</h3><p>A cheque goes through: <strong>Registered → Deposited (or Presented) → Cleared</strong>, or <strong>Bounced</strong>, <strong>Cancelled</strong>, <strong>Replaced</strong>.</p>
+<ol>
+<li><strong>PDC &gt; Customer cheques</strong> (or <strong>Supplier cheques</strong>), <strong>Register customer cheque</strong>, or click <strong>Cheque</strong> on the payment screen.</li>
+<li>Open the cheque and record the deposit (or presentation) when it goes to the bank.</li>
+<li>When the bank statement shows it, send a <strong>clearance request</strong> with the date, statement reference and bank account.</li>
+<li>A <strong>second person</strong> opens <strong>PDC &gt; Clearance approvals</strong> and presses <strong>Approve and post</strong>.</li>
+<li>A bounced cheque keeps its reason and history; replace it with a new one.</li>
+</ol>
+<p><strong>PDC &gt; PDC dashboard</strong> shows what is due today, overdue, with the bank and bounced. <strong>PDC &gt; PDC settings</strong> holds the company's rules.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry</strong><br />
+Registering a cheque: no entry<br />
+Customer cheque cleared: Dr Bank, Cr Customer<br />
+Supplier cheque cleared: Dr Supplier, Cr Bank<br />
+Bank charge: Dr Bank Charges, Dr Input VAT, Cr Bank  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s9-5"><h3><span class="topic-num">9.5</span>Month-end, VAT and year-end</h3><p><strong>Monthly closing:</strong> <strong>Accounts &gt; Monthly closing</strong>: choose the fiscal year, <strong>Generate periods</strong> (first time), then close each month. Read the warnings first. Re-opening needs a request with a reason of at least 20 characters.</p>
+<p><strong>Lock the books:</strong> <strong>Settings &gt; Lock the books</strong>: lock up to a date with a reason. After filing a VAT return, fill the period under <strong>VAT returns filed</strong> and press <strong>Mark as filed</strong>; those dates can never be unlocked.</p>
+<p><strong>Year-end:</strong> <strong>Accounts &gt; Year-end closing</strong> (needs the year-end closing right):</p>
+<ol>
+<li>Choose the <strong>Retained Earnings ledger</strong> and <strong>Save</strong>.</li>
+<li>Check that all months and drafts are complete.</li>
+<li>Press <strong>Close the year</strong> and confirm.</li>
+<li>Later corrections by the auditor are entered under <strong>Audit adjustments</strong>. Re-opening a year needs a request approved by the Administrator.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (year-end closing):</strong> one voucher dated the last day brings every income and expense account to zero and moves the profit or loss to Retained Earnings.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s9-6"><h3><span class="topic-num">9.6</span>Financial reports</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Report (under <strong>Reports</strong>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Books</td>
+<td>Day book, Ledger, Cash book, Bank book, Voucher register</td>
+</tr>
+<tr>
+<td>Statements</td>
+<td>Trial balance, Profit and loss, Balance sheet, Cash flow statement, comparative reports, Financial ratios</td>
+</tr>
+<tr>
+<td>VAT</td>
+<td>VAT return worksheet, VAT summary, Output VAT, Input VAT, VAT reconciliation, VAT exceptions</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Audit trail, Backdated entries, Cancelled documents, Price and discount overrides, Old drafts</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Cash forecast (90 days), Expense analysis, Expense trend</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reports can be viewed, printed to PDF and exported to Excel or CSV.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch10">
+<p class="chapter-label">Chapter 10</p><h2>ZATCA E-invoicing (Saudi Arabia)</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Administration (setup), Accountant (follow-up).
+<strong>Licence module:</strong> <strong>ZATCA</strong> (add-on).
+<strong>Rights needed:</strong> Settings &gt; ZATCA e-invoicing.</p></div>
+<article class="topic" id="s10-1"><h3><span class="topic-num">10.1</span>Before you start</h3><ol>
+<li>The company has its 15-digit VAT number and complete national address (2.2).</li>
+<li>Business customers have their VAT number and <strong>ZATCA buyer details</strong> (2.9).</li>
+<li>VAT rates that are zero-rated or exempt have a <strong>ZATCA reason</strong> (2.3).</li>
+<li>Units have a <strong>UN/ECE code</strong> (2.6).</li>
+<li>You have access to the ZATCA Fatoora portal.</li>
+</ol><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s10-2"><h3><span class="topic-num">10.2</span>Connect (onboarding)</h3><p><strong>Settings &gt; ZATCA e-invoicing</strong>:</p>
+<ol>
+<li>Choose <strong>Environment</strong>: Sandbox (testing), Simulation, or Production. Set the <strong>Business category</strong>; decide <strong>Send to ZATCA automatically when a bill is posted</strong>. Press <strong>Save settings</strong>.</li>
+<li>Get a <strong>one-time password (OTP)</strong> from the Fatoora portal and type it.</li>
+<li>Press <strong>1. Get the compliance certificate</strong>.</li>
+<li>Press <strong>2. Run the compliance checks</strong>.</li>
+<li>Press <strong>3. Get the production certificate</strong>.</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> test in Sandbox or Simulation first. Documents sent in Production are real tax documents.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s10-3"><h3><span class="topic-num">10.3</span>What is sent</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>When</th>
+<th>ZATCA process</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard invoice (buyer has a 15-digit VAT number)</td>
+<td>Business sale</td>
+<td><strong>Clearance</strong>: ZATCA stamps it</td>
+</tr>
+<tr>
+<td>Simplified invoice (others, walk-in, counter)</td>
+<td>Retail sale</td>
+<td><strong>Reporting</strong>, within 24 hours</td>
+</tr>
+<tr>
+<td>Credit note (381)</td>
+<td>Sales return</td>
+<td>Same as the original</td>
+</tr>
+<tr>
+<td>Debit note (383)</td>
+<td>Debit note</td>
+<td>Same as the original</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each document gets its serial counter, hash, signature and QR code by itself.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s10-4"><h3><span class="topic-num">10.4</span>Daily follow-up</h3><ol>
+<li>Open <strong>Settings &gt; ZATCA e-invoicing</strong>, section <strong>Bills and credit notes for ZATCA</strong>.</li>
+<li>Look at the status and <strong>Last answer</strong> of documents not accepted.</li>
+<li>Correct the data that ZATCA complained about, then press <strong>Send everything that is waiting</strong>.</li>
+</ol>
+<p><strong>For auditors:</strong> under <strong>Audit export</strong> choose the dates and <strong>Download the ZIP</strong>.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch11">
+<p class="chapter-label">Chapter 11</p><h2>HR and Payroll (GCC)</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> HR / Payroll, Manager (approvals), Accountant (posting and payment), employees (self-service).
+<strong>Licence module:</strong> <strong>HR and Payroll</strong>, with a number of active employees.
+<strong>Rights needed:</strong> the HR screens; employees use <strong>Employee self-service</strong>.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> the country figures for gratuity, social insurance, overtime and leave are <strong>starting values</strong>. Have your accountant or labour consultant confirm them for your company before the first payroll.  </p>
+</blockquote></div>
+<article class="topic" id="s11-1"><h3><span class="topic-num">11.1</span>Set up</h3><ol>
+<li><strong>HR &amp; Payroll &gt; HR settings</strong>: <strong>Country</strong>, employee code prefix, how part of a month is counted, and whether the preparer of a payroll may approve it.</li>
+<li><strong>Departments and designations</strong>.</li>
+<li><strong>Shifts, sites and holidays</strong>: shift hours, weekly off, work sites, holidays, overtime rates.</li>
+<li><strong>Attendance devices</strong> if you use a punch machine.</li>
+<li>In <strong>Monthly payroll</strong>, set the <strong>GL mapping</strong> and the <strong>Salary file for the bank</strong> details.</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> overtime rates start at 1.25 and 1.50 for every country. Change them to what your law requires.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-2"><h3><span class="topic-num">11.2</span>Employees and documents</h3><p><strong>HR &amp; Payroll &gt; Employees</strong>: new employee (person, job, contract, salary payment method, bank and IBAN, first salary). Many at once: <strong>Import employees</strong>.</p>
+<p><strong>Documents and renewals</strong> lists passports, visas, IDs and company documents that expire soon.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-3"><h3><span class="topic-num">11.3</span>Attendance and leave</h3><ul>
+<li>Punches come from devices, from <strong>Import punches</strong>, or from the employee's phone.</li>
+<li><strong>Attendance</strong>: check late and overtime; add a forgotten punch or correct a day with a reason.</li>
+<li><strong>Leave</strong>: <strong>Record a leave</strong>, then approve or reject.</li>
+</ul>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> sick leave and maternity leave are paid at the single percentage set on the leave type. Part-pay bands are not calculated by payroll; correct them by hand.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-4"><h3><span class="topic-num">11.4</span>Loans, fines and assets</h3><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Loans and advances</strong></td>
+<td>Loan or salary advance, recovered in instalments</td>
+</tr>
+<tr>
+<td><strong>Fines and deductions</strong></td>
+<td>Recorded, then approved before payroll deducts them</td>
+</tr>
+<tr>
+<td><strong>Company assets with staff</strong></td>
+<td>Issue, return, damage or loss</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note note-entry"><p><strong>Accounting entry (loan paid to an employee):</strong> Dr Staff Loans and Advances, Cr Cash or Bank.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-5"><h3><span class="topic-num">11.5</span>Monthly payroll</h3><ol>
+<li><strong>HR &amp; Payroll &gt; Monthly payroll</strong>, <strong>New payroll</strong>: month and posting date, <strong>Make and calculate</strong>.</li>
+<li>Check each employee and why the amount differs from last month. <strong>Add commission, bonus or other earning</strong> if needed.</li>
+<li>Press <strong>Approve and post</strong>.</li>
+<li><strong>Pay salaries</strong>: by bank (WPS and bank employees) or by cash.</li>
+<li>Give <strong>Payslip PDF</strong>; employees also see <strong>My payslips</strong>.</li>
+</ol>
+<blockquote class="note note-entry"><p><strong>Accounting entry (payroll)</strong><br />
+Dr Basic Salary Expense, Dr Allowances &amp; Overtime Expense, Dr Employer GOSI / Pension Expense<br />
+Cr loans and fines recovered, Cr GOSI / Pension Payable, Cr Salaries Payable  </p>
+<p><strong>Salary payment:</strong> Dr Salaries Payable, Cr Bank or Cash  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-6"><h3><span class="topic-num">11.6</span>Salary file for the bank</h3><p>Press <strong>Make the salary file</strong> on the posted payroll.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Country</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UAE</td>
+<td>MOHRE WPS file (<code>.SIF</code>)</td>
+</tr>
+<tr>
+<td>Qatar</td>
+<td>QCB salary file (SIF in CSV form)</td>
+</tr>
+<tr>
+<td>Saudi Arabia</td>
+<td>Mudad / bank payroll CSV</td>
+</tr>
+</tbody>
+</table></div>
+<p>Upload the file to your bank or the government portal yourself. EasyPick keeps a copy of every file made.</p>
+<blockquote class="note note-tip"><p><strong>Tip:</strong> send a small test file to your bank before the first real month, to confirm that they accept it.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-7"><h3><span class="topic-num">11.7</span>Gratuity and final settlement</h3><ol>
+<li>Record that the employee is leaving on the employee screen (<strong>Record leaving</strong>).</li>
+<li><strong>HR &amp; Payroll &gt; Gratuity and final settlement</strong>, <strong>New settlement</strong>: choose the employee, <strong>Prepare</strong>.</li>
+<li>Check gratuity, unused leave, pending salary and recoveries; <strong>Add a line</strong> if needed.</li>
+<li><strong>Approve and post</strong>, then <strong>Pay</strong>, and print the <strong>Statement PDF</strong>.</li>
+</ol>
+<p>Starting rules (confirm them):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>UAE</th>
+<th>Saudi Arabia</th>
+<th>Qatar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Based on</td>
+<td>Basic</td>
+<td>Basic + housing + transport</td>
+<td>Basic</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>21 days a year for 5 years, then 30 days</td>
+<td>Half a month a year for 5 years, then 1 month</td>
+<td>21 days a year</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Monthly provision:</strong> <strong>New month</strong> on the same screen books the gratuity and leave owed.</p>
+<blockquote class="note note-entry"><p><strong>Accounting entry (provision):</strong> Dr Gratuity (and leave salary) expense, Cr Provision.  </p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s11-8"><h3><span class="topic-num">11.8</span>Employee self-service</h3><p>Make a login on the employee screen (<strong>Make a login</strong>). The employee then has <strong>My attendance</strong>, <strong>My leave</strong>, <strong>Punch from the phone</strong>, <strong>My payslips</strong> and <strong>My tasks</strong>.</p>
+<p><em>End of the manual.</em></p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+    <div class="manual-help">
+      <h2>Still need help?</h2>
+      <p>Write to <a href="mailto:info@easypicksolutions.com">info@easypicksolutions.com</a> or <a href="index.html#demo">ask for a demo</a>. We will show you on your own data.</p>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- Phone and tablet: button that opens the contents list -->
+<button class="toc-open" id="toc-open" aria-controls="manual-toc" aria-expanded="false">☰ Contents</button>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer" id="support">
+  <div class="container footer-grid">
+    <div><p class="footer-title">EasyPick</p><p>Inventory &amp; Accounts</p></div>
+    <div><p class="footer-title">Support</p><a href="user-manual.html">User manual</a><a href="index.html#demo">Request a demo</a></div>
+    <div id="footer-contact"><p class="footer-title">Contact</p><a href="mailto:info@easypicksolutions.com">info@easypicksolutions.com</a></div>
+  </div>
+  <p class="footer-copy">© 2026 EasyPick. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

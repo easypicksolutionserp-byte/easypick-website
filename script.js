@@ -323,11 +323,16 @@ function setupDemoForm() {
 }
 
 // ---------- Start everything ----------
+// Every page (home page and user manual)
 setupHeaderShadow();
 setupPhoneMenu();
-setupReveal();
-setupCounters();
-setupSalesFlow();
-setupScreenTabs();
-setupDemoForm();
-setupContacts();
+
+// Home page only: skipped on pages without the demo form
+if (document.getElementById('demo-form')) {
+  setupReveal();
+  setupCounters();
+  setupSalesFlow();
+  setupScreenTabs();
+  setupDemoForm();
+  setupContacts();
+}

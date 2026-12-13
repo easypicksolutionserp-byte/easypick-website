@@ -1,0 +1,170 @@
+/* =========================================================
+   User manual page (user-manual.html). Uses the colours,
+   header, buttons and footer from styles.css.
+   1. Banner and search   2. Start here   3. Layout and contents
+   4. Chapter text        5. Notes and tables
+   6. Tablet and phone    7. Print
+   ========================================================= */
+
+/* ---------- 1. Banner and search ---------- */
+.manual-hero {
+  background: radial-gradient(circle at 80% 0%, #4C1D95 0%, var(--night) 60%);
+  color: var(--white);
+  padding: 140px 0 56px;
+}
+.manual-hero h1 { font-size: clamp(32px, 5vw, 52px); margin: 10px 0 14px; }
+.manual-hero-text { font-size: 18px; color: #DDD6FE; max-width: 640px; }
+.manual-search { margin-top: 28px; max-width: 640px; }
+.manual-search input {
+  width: 100%; padding: 16px 20px; font-size: 17px; font-family: inherit;
+  border: 0; border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.manual-search input:focus { outline: 3px solid var(--purple-light); }
+.search-result { min-height: 22px; margin-top: 8px; font-size: 14px; color: #C4B5FD; }
+.manual-version { margin-top: 10px; font-size: 13px; color: #A5A1C9; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- 2. Start here ---------- */
+.start-here { padding-top: 56px; padding-bottom: 24px; }
+.start-here h2 { font-size: 26px; margin-bottom: 20px; }
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.role-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 20px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; color: var(--ink-soft); background: var(--white);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.role-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--purple-light); }
+.role-card strong { color: var(--ink); font-size: 17px; }
+.role-card span:last-child { font-size: 14px; }
+.role-tag {
+  align-self: flex-start; padding: 2px 10px; border-radius: 999px;
+  background: var(--tint); color: var(--purple); font-size: 12px; font-weight: 600;
+}
+
+.read-guide {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+  margin-top: 32px; padding: 20px; background: var(--tint); border-radius: var(--radius);
+}
+.read-guide p { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+.key-sample { font-size: 14px; padding: 2px 8px; background: var(--white); border-radius: 6px; border: 1px solid var(--line); }
+.note-sample { font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 6px; border-left: 4px solid; }
+.read-hint { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* ---------- 3. Layout and contents ---------- */
+.manual-layout {
+  display: grid; grid-template-columns: 280px 1fr; gap: 48px;
+  align-items: start; padding-top: 32px; padding-bottom: 80px;
+}
+.manual-toc {
+  position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto;
+  padding-right: 8px; font-size: 14px;
+}
+.toc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.toc-title { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.toc-close, .toc-open { display: none; }
+.toc-chapter summary {
+  display: flex; gap: 10px; align-items: flex-start; cursor: pointer; list-style: none;
+  padding: 8px 6px; border-radius: 8px; font-weight: 600; color: var(--ink);
+}
+.toc-chapter summary::-webkit-details-marker { display: none; }
+.toc-chapter summary:hover { background: var(--tint); }
+.toc-num {
+  flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center;
+  background: var(--tint); color: var(--purple); font-size: 12px;
+}
+.toc-chapter ul { list-style: none; margin: 0 0 6px; padding: 0 0 0 38px; }
+.toc-chapter li a {
+  display: block; padding: 5px 8px; border-radius: 6px; color: var(--ink-soft); text-decoration: none;
+}
+.toc-chapter li a:hover { color: var(--purple); }
+.toc-chapter li a.is-active { background: var(--tint); color: var(--purple); font-weight: 600; }
+
+/* ---------- 4. Chapter text ---------- */
+.manual-content { min-width: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.65; }
+.chapter { padding-top: 12px; margin-bottom: 40px; }
+.chapter-label { color: var(--purple); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.chapter h2 { font-size: clamp(26px, 3.5vw, 34px); margin: 6px 0 16px; }
+.chapter-info {
+  padding: 16px 20px; border-radius: 12px; background: var(--tint);
+  font-size: 15px; margin-bottom: 8px;
+}
+.chapter-info p + p { margin-top: 4px; }
+.topic { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.topic h3 { display: flex; gap: 12px; align-items: baseline; font-size: 21px; margin-bottom: 14px; }
+.topic-num { color: var(--purple); font-size: 15px; flex: none; }
+.topic p { margin: 10px 0; }
+.topic strong { color: var(--ink); }
+.topic code { background: var(--tint); padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+.topic-top { display: inline-block; margin-top: 10px; font-size: 13px; text-decoration: none; color: var(--muted); }
+.topic-top:hover { color: var(--purple); }
+
+/* Numbered steps get a round number badge */
+.topic ol { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+.topic ol > li {
+  counter-increment: step; position: relative; padding: 6px 0 6px 44px; min-height: 32px;
+}
+.topic ol > li::before {
+  content: counter(step); position: absolute; left: 0; top: 4px;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--purple); color: var(--white); font-weight: 700; font-size: 14px;
+}
+.topic ul { padding-left: 22px; }
+.topic ul li { margin: 4px 0; }
+
+.no-results { padding: 24px; background: var(--tint); border-radius: 12px; font-weight: 600; color: var(--ink); }
+.manual-help { margin-top: 48px; padding: 28px; border-radius: var(--radius); background: var(--night); color: #DDD6FE; }
+.manual-help h2 { color: var(--white); font-size: 24px; margin-bottom: 8px; }
+.manual-help a { color: var(--white); }
+
+/* ---------- 5. Notes and tables ---------- */
+.note, .note-sample { border-left: 4px solid; }
+.note { margin: 16px 0; padding: 12px 18px; border-radius: 0 10px 10px 0; }
+.note p { margin: 0; }
+.note-tip { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+.note-warning { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+.note-entry { background: #EFF6FF; border-color: #3B82F6; color: #1E3A8A; font-size: 15px; }
+.note strong { color: inherit; }
+
+.table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-wrap th { background: var(--tint); color: var(--ink); text-align: left; }
+.table-wrap th, .table-wrap td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-wrap tr:last-child td { border-bottom: 0; }
+
+/* ---------- 6. Tablet and phone ---------- */
+@media (max-width: 960px) {
+  .manual-layout { grid-template-columns: 1fr; gap: 0; }
+
+  /* Contents becomes a panel that slides in from the left */
+  .manual-toc {
+    position: fixed; z-index: 60; top: 0; left: 0; bottom: 0; width: min(320px, 85vw);
+    max-height: none; padding: 20px; background: var(--white);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+    transform: translateX(-105%); transition: transform 0.3s;
+  }
+  .manual-toc.is-open { transform: translateX(0); }
+  .toc-close { display: block; border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; color: var(--ink); }
+  .toc-open {
+    display: block; position: fixed; z-index: 50; left: 50%; bottom: 18px; transform: translateX(-50%);
+    padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--ink); color: var(--white); font: 600 15px Inter, sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+@media (max-width: 640px) {
+  .manual-hero { padding: 110px 0 40px; }
+  .manual-hero-text { font-size: 16px; }
+  .topic h3 { font-size: 19px; }
+  .manual-content { font-size: 15px; }
+}
+
+/* ---------- 7. Print: only the text ---------- */
+@media print {
+  .site-header, .manual-hero .manual-search, .start-here, .manual-toc, .toc-open,
+  .topic-top, .manual-help, .site-footer { display: none !important; }
+  .manual-hero { background: none; color: #000; padding: 0 0 20px; }
+  .manual-hero-text, .manual-version { color: #333; }
+  .manual-layout { display: block; padding: 0; }
+  .topic { break-inside: avoid; }
+}
