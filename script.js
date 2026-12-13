@@ -165,6 +165,11 @@ function isValidPhone(value) {
   return value.replace(/[^0-9]/g, '').length >= 7;
 }
 
+// E-mail is optional; when filled it must look like name@domain.com.
+function isValidEmail(value) {
+  return value === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
 function showFormMessage(text, isError) {
   const message = document.getElementById('demo-form-message');
   message.textContent = text;
@@ -177,6 +182,7 @@ function readDemoFields(form) {
   return {
     name: fields.name.value.trim(),
     company: fields.company.value.trim(),
+    email: fields.email.value.trim(),
     phone: fields.phone.value.trim(),
     country: fields.country.value.trim(),
   };
@@ -187,6 +193,7 @@ function openMailApp(details) {
   const body =
     'Name: ' + details.name + '\n' +
     'Company: ' + details.company + '\n' +
+    'E-mail: ' + (details.email || '') + '\n' +
     'Phone / WhatsApp: ' + details.phone + '\n' +
     'Country: ' + details.country;
   window.location.href =
@@ -196,8 +203,11 @@ function openMailApp(details) {
 }
 
 // Sends the request to Web3Forms, which e-mails it to CONTACT_EMAIL.
+// When the visitor gives an e-mail, Web3Forms uses it as Reply-To,
+// so pressing Reply in Zoho answers the visitor directly.
 async function sendDemoRequest(form) {
   const details = readDemoFields(form);
+  if (details.email === '') delete details.email;
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   showFormMessage('Sending...', false);
@@ -295,6 +305,10 @@ function handleDemoSubmit(event) {
   const missing = findMissingFields(form);
   if (missing.length > 0) {
     showFormMessage('Please fill in: ' + missing.join(', '), true);
+    return;
+  }
+  if (!isValidEmail(form.elements.email.value.trim())) {
+    showFormMessage('Please enter a valid e-mail address.', true);
     return;
   }
   if (!isValidPhone(form.elements.phone.value)) {
