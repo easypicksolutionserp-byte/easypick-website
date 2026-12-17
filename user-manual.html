@@ -42,7 +42,7 @@
       <input type="search" id="manual-search" placeholder="Search: sales bill, PDC, password, VAT..." autocomplete="off">
       <p id="search-result" class="search-result" role="status"></p>
     </div>
-    <p class="manual-version">Program version 1.1-A.137 · Updated 12 December 2026</p>
+    <p class="manual-version">Program version 1.1-A.144 · Updated 17 December 2026</p>
   </div>
 </section>
 
@@ -90,6 +90,7 @@
 <details class="toc-chapter" data-chapter="ch9"><summary><span class="toc-num">9</span>Accounting, Banking, Cheques and Period Closing</summary><ul><li><a href="#s9-1">9.1 Vouchers</a></li><li><a href="#s9-2">9.2 Restricted ledgers</a></li><li><a href="#s9-3">9.3 Bank statements and reconciliation</a></li><li><a href="#s9-4">9.4 Post-dated cheques (PDC)</a></li><li><a href="#s9-5">9.5 Month-end, VAT and year-end</a></li><li><a href="#s9-6">9.6 Financial reports</a></li></ul></details>
 <details class="toc-chapter" data-chapter="ch10"><summary><span class="toc-num">10</span>ZATCA E-invoicing (Saudi Arabia)</summary><ul><li><a href="#s10-1">10.1 Before you start</a></li><li><a href="#s10-2">10.2 Connect (onboarding)</a></li><li><a href="#s10-3">10.3 What is sent</a></li><li><a href="#s10-4">10.4 Daily follow-up</a></li></ul></details>
 <details class="toc-chapter" data-chapter="ch11"><summary><span class="toc-num">11</span>HR and Payroll (GCC)</summary><ul><li><a href="#s11-1">11.1 Set up</a></li><li><a href="#s11-2">11.2 Employees and documents</a></li><li><a href="#s11-3">11.3 Attendance and leave</a></li><li><a href="#s11-4">11.4 Loans, fines and assets</a></li><li><a href="#s11-5">11.5 Monthly payroll</a></li><li><a href="#s11-6">11.6 Salary file for the bank</a></li><li><a href="#s11-7">11.7 Gratuity and final settlement</a></li><li><a href="#s11-8">11.8 Employee self-service</a></li></ul></details>
+<details class="toc-chapter" data-chapter="ch12"><summary><span class="toc-num">12</span>AI Assistant</summary><ul><li><a href="#s12-1">12.1 Switch the AI assistant on</a></li><li><a href="#s12-2">12.2 Scan a customer&#x27;s LPO into a draft sales order</a></li><li><a href="#s12-3">12.3 Scan a supplier&#x27;s invoice into a draft purchase bill</a></li><li><a href="#s12-4">12.4 Ask the AI Copilot about your business</a></li><li><a href="#s12-5">12.5 Make a draft quotation or sales order from the chat</a></li><li><a href="#s12-6">12.6 Ask how to do something in EasyPick</a></li><li><a href="#s12-7">12.7 Limits and messages</a></li></ul></details>
     </nav>
   </aside>
 
@@ -1448,6 +1449,56 @@ Cr loans and fines recovered, Cr GOSI / Pension Payable, Cr Salaries Payable  </
 <blockquote class="note note-entry"><p><strong>Accounting entry (provision):</strong> Dr Gratuity (and leave salary) expense, Cr Provision.  </p>
 </blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
 <article class="topic" id="s11-8"><h3><span class="topic-num">11.8</span>Employee self-service</h3><p>Make a login on the employee screen (<strong>Make a login</strong>). The employee then has <strong>My attendance</strong>, <strong>My leave</strong>, <strong>Punch from the phone</strong>, <strong>My payslips</strong> and <strong>My tasks</strong>.</p>
+<p><em>End of the manual.</em></p><a class="topic-top" href="#top">Back to top ↑</a></article>
+</section>
+<section class="chapter" id="ch12">
+<p class="chapter-label">Chapter 12</p><h2>AI Assistant</h2>
+<div class="chapter-info"><p><strong>Who this is for:</strong> Administrator (12.1); Sales (12.2, 12.5); Purchasing (12.3); everyone with the right to the Copilot (12.4, 12.6).
+<strong>Licence module:</strong> <strong>AI</strong> (included in ENTERPRISE, an add-on for BASIC and PRO).
+<strong>Rights needed:</strong> <strong>AI assistant</strong> (the settings), <strong>AI document scanner</strong>, <strong>AI Copilot</strong>. The assistant works with your own rights: it cannot show or make anything that you could not show or make yourself.</p>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> an AI can read or word things wrongly. It only prepares drafts and answers, and it never posts a document. Check every draft before you post it.</p>
+</blockquote></div>
+<article class="topic" id="s12-1"><h3><span class="topic-num">12.1</span>Switch the AI assistant on</h3><p>The company uses its <strong>own key</strong> from Google Gemini or OpenAI and pays that provider for what it uses. An internet connection is needed.</p>
+<ol>
+<li><strong>Settings &gt; Optional features</strong>: switch on the AI assistant.</li>
+<li>Make an API key at your provider.</li>
+<li><strong>Settings &gt; AI assistant</strong>: choose the <strong>Provider</strong>, type the <strong>Model</strong> and the <strong>Key</strong>.</li>
+<li>Press <strong>Test connection</strong>.</li>
+<li>Read the data notice. If the company accepts that documents and questions are sent to the provider, tick the acceptance.</li>
+<li>Set a <strong>Monthly token limit</strong> if you want one (0 = no limit), then press <strong>Save settings</strong>.</li>
+<li>Give the users their rights in <strong>Role rights</strong>.</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> the key is like a password of your provider account. Type it yourself on this screen and do not send it to anybody by chat or e-mail. After saving it is never shown again.</p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s12-2"><h3><span class="topic-num">12.2</span>Scan a customer&#x27;s LPO into a draft sales order</h3><ol>
+<li><strong>Sales &gt; AI document scanner</strong>: choose the file (PDF, JPEG or PNG, at most 8 MB) and wait until it is read.</li>
+<li>The review opens: the document on one side, what was read on the other.</li>
+<li>Check the <strong>Customer</strong>. If it is wrong or empty, pick or search the right one.</li>
+<li>Check each line. On a yellow line press <strong>This item is right</strong>, or <strong>Change the item</strong>. Check unit, quantity and price against the paper.</li>
+<li>Press <strong>Confirm and save as draft</strong>. A draft sales order is made; open it under <strong>Sales &gt; Sales orders</strong> and continue as usual (4.3).</li>
+</ol>
+<p>The program remembers the items you chose for this customer, so their next LPO matches better. A document you do not want: <strong>Discard</strong> (its file is removed). A file that never became a draft is removed by itself after 90 days.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s12-3"><h3><span class="topic-num">12.3</span>Scan a supplier&#x27;s invoice into a draft purchase bill</h3><p>You also need the right to add a purchase invoice.</p>
+<ol>
+<li><strong>Purchases &gt; AI bill scanner</strong>: choose the file and wait until it is read.</li>
+<li>Check the <strong>Supplier</strong>, the <strong>Supplier's invoice number</strong> and the dates.</li>
+<li>Check each line. The cost price is the price printed on the document; if a line has no price, type it. <strong>Batch</strong> and <strong>Expiry</strong> can be filled here.</li>
+<li>Press <strong>Confirm and save as draft</strong>. Nothing enters stock or the books until you post the purchase bill (3.4).</li>
+</ol>
+<blockquote class="note note-warning"><p><strong>Warning:</strong> if the supplier has goods receipts waiting for their invoice, the program stops and names them. If the bill is for those goods, make the invoice from the receipt, otherwise the stock is counted twice. Tick <strong>These goods are not on a goods receipt</strong> only when you are sure.</p>
+</blockquote><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s12-4"><h3><span class="topic-num">12.4</span>Ask the AI Copilot about your business</h3><p>Open <strong>Sales &gt; AI Copilot</strong>, or press the Copilot button on the top bar from any screen. Type the question in English, Malayalam or Arabic.</p>
+<div class="table-wrap"><table><thead><tr><th>You can ask</th><th>For example</th><th>You need the right to</th></tr></thead><tbody><tr><td>Sales of a period</td><td>What are today's sales?</td><td>the sales report</td></tr><tr><td>What a customer owes</td><td>How much does Al Noor owe us?</td><td>the customer ageing report</td></tr><tr><td>What you owe a supplier</td><td>How much do we owe Gulf Supplies?</td><td>the supplier ageing report</td></tr><tr><td>Late payers</td><td>Which customers are late in paying?</td><td>the customer ageing report</td></tr><tr><td>Cash and bank balance</td><td>How much is in the bank?</td><td>the ledger report</td></tr><tr><td>Stock of an item</td><td>How many copper cables do we have?</td><td>the stock report</td></tr><tr><td>Stock that expires</td><td>What expires in the next 30 days?</td><td>the expiry report</td></tr><tr><td>Most profitable items</td><td>Which items made the most profit this month?</td><td>the profit report and to see cost</td></tr></tbody></table></div>
+<p>The figures are shown in a table under the answer, with <strong>Open the report</strong> to see the full report. <strong>Read the figures from the table</strong>: the sentence above it is written by the AI. Restricted ledgers are never included.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s12-5"><h3><span class="topic-num">12.5</span>Make a draft quotation or sales order from the chat</h3><p>You need the right to add that document.</p>
+<ol>
+<li>Write what you want, for example: <em>Make a quotation for Al Noor, 10 copper cables and 5 glue.</em></li>
+<li>A card appears with the customer, the items, quantities and prices. Choose the customer if it asks, confirm or change the yellow lines, and correct quantity or price.</li>
+<li>Press <strong>Create draft</strong>. Nothing is saved before this.</li>
+<li>Press <strong>Open the draft</strong> to continue on the usual quotation or sales order screen.</li>
+</ol><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s12-6"><h3><span class="topic-num">12.6</span>Ask how to do something in EasyPick</h3><p>Ask the Copilot, for example: <em>How do I close a POS shift?</em> It answers from this manual only, names the sections it used and gives a link to the manual. If the manual does not cover the question, it tells you so.</p><a class="topic-top" href="#top">Back to top ↑</a></article>
+<article class="topic" id="s12-7"><h3><span class="topic-num">12.7</span>Limits and messages</h3><div class="table-wrap"><table><thead><tr><th>Message</th><th>What to do</th></tr></thead><tbody><tr><td>The AI assistant is not ready</td><td>The Administrator saves the key and accepts the data notice (12.1)</td></tr><tr><td>The monthly token limit of the company is used up</td><td>Raise the limit in <strong>Settings &gt; AI assistant</strong>, or wait for the next month</td></tr><tr><td>You have asked 200 questions today / scanned 100 documents today</td><td>This is the daily limit of one user. Continue tomorrow</td></tr><tr><td>The AI assistant is already working on 3 requests</td><td>Three people of the company are using it at this moment. Try again after a few seconds</td></tr><tr><td>The provider did not answer in time</td><td>Try again. For a scan, try a smaller file</td></tr><tr><td>The provider refused the key</td><td>The Administrator checks the key and presses <strong>Test connection</strong></td></tr><tr><td>The provider says ... the quota of this key is used up</td><td>Check the plan and the billing at your provider</td></tr></tbody></table></div>
 <p><em>End of the manual.</em></p><a class="topic-top" href="#top">Back to top ↑</a></article>
 </section>
     <div class="manual-help">
