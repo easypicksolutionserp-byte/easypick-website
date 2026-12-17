@@ -322,3 +322,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .contact-list a { color: var(--white); }
 .contact-country { font-weight: 700; margin-right: 6px; }
 .contact-wa { margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); font-size: 13px; text-decoration: none; }
+
+/* ---------- 12. Module chips in the banner ---------- */
+.hero-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
+.hero-chips a {
+  display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; text-decoration: none;
+  color: #E4DDFE; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 0.2s, border-color 0.2s;
+}
+.hero-chips a:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); }
+.hero-chips a.chip-ai { color: #fff; background: rgba(167, 139, 250, 0.28); border-color: var(--purple-light); }
